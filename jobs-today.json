@@ -1,0 +1,44 @@
+{
+ "generatedAt": "2026-12-31T17:22:08.978Z",
+ "date": "2026-12-31",
+ "todayCount": 16,
+ "newSinceLastReport": 1,
+ "totalJobs": 3200,
+ "byRegion": {
+  "eg": 1,
+  "gulf": 2,
+  "remote": 13
+ },
+ "topTitles": [
+  {
+   "title": "TEST — عدّاد الإعلان المدفوع (متقدّمش)",
+   "company": "شغلانة",
+   "region": "eg",
+   "url": "https://example.com/test"
+  },
+  {
+   "title": "Staff Design Engineer - EU",
+   "company": "Ashby",
+   "region": "gulf",
+   "url": "https://jobicy.com/jobs/173711-staff-design-engineer-eu-2"
+  },
+  {
+   "title": "Senior Product Manager",
+   "company": "ShopFully",
+   "region": "gulf",
+   "url": "https://jobicy.com/jobs/173683-senior-product-manager-3"
+  },
+  {
+   "title": "DevEx Engineering Manager",
+   "company": "prolific",
+   "region": "remote",
+   "url": "https://www.arbeitnow.co.uk/jobs/companies/prolific/remote-devex-engineering-manager-406714"
+  },
+  {
+   "title": "Senior Data Scientist - Research EU/UK (m/f/x)",
+   "company": "Makersite GmbH",
+   "region": "remote",
+   "url": "https://www.arbeitnow.com/jobs/companies/makersite-gmbh/remote-senior-data-scientist-research-eu-uk-berlin-474828"
+  }
+ ]
+}

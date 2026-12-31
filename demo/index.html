@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>شغلانة — نسخة تجريبية</title>
+<meta name="theme-color" content="#f6f7f9">
+<link rel="icon" href="/shoghlana/favicon.ico" sizes="any">
+<style>
+:root{--ink:#0c1116;--ink2:#39424e;--muted:#6b7684;--line:#e6e9ee;--canvas:#f6f7f9;--surface:#fff;--accent:#1e4fd8;--ok:#0f7b5f}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI",Tahoma,system-ui,sans-serif;font-size:15px;line-height:1.6;-webkit-text-size-adjust:100%}
+.bar{position:fixed;inset:0 0 auto 0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:9px 14px;background:#fff;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink2)}
+.bar b{color:var(--accent);font-weight:700}
+.bar .t{display:flex;align-items:center;gap:6px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);flex:0 0 auto}
+.bar a{color:var(--muted);text-decoration:none;font-size:12px;white-space:nowrap}
+#app{position:fixed;inset:37px 0 0 0;width:100%;height:calc(100% - 37px);border:0;background:var(--canvas)}
+.wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px 18px}
+.card{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 22px;text-align:center;
+  box-shadow:0 1px 2px rgba(12,17,22,.05),0 10px 30px -18px rgba(12,17,22,.25)}
+.mark{width:56px;height:56px;border-radius:16px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:26px;margin:0 auto 16px}
+h1{font-size:21px;margin:0 0 8px;letter-spacing:-.2px}
+p{margin:0 0 18px;color:var(--ink2);font-size:14.5px}
+.num{display:block;font-size:19px;font-weight:800;direction:ltr;letter-spacing:.5px;margin:0 0 16px}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:700;padding:14px;border-radius:12px;background:var(--accent);color:#fff}
+.btn.wa{background:#25d366;color:#0b3d20;margin-bottom:10px}
+.small{font-size:12.5px;color:var(--muted);margin:14px 0 0}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function () {
+  var KEY = 'shoghlana.demoStart'
+  var DAY = 24 * 60 * 60 * 1000
+  var HARD_STOP = new Date('2027-01-15T00:00:00+02:00').getTime() // بعد التاريخ ده النسخة التجريبية بتقفل للكل
+  var WA = '201098656650'          // واتساب أكرم — نفس الرقم اللي في config.json
+  var PHONE = '01098656650'
+  var root = document.getElementById('root')
+
+  var now = Date.now()
+  var start = Number(localStorage.getItem(KEY) || 0)
+  if (!start || isNaN(start) || start > now) { start = now; try { localStorage.setItem(KEY, String(start)) } catch (e) {} }
+  var left = DAY - (now - start)
+  var over = now >= HARD_STOP || left <= 0
+
+  function expired(reason) {
+    root.innerHTML = '<div class="wrap"><div class="card">'
+      + '<div class="mark">ش</div>'
+      + '<h1>خلصت التجربة</h1>'
+      + '<p>' + (reason === 'hard'
+          ? 'النسخة التجريبية دي قفلت خلاص. لو عايز تشوف شغلانة شغالة، كلمنا وإحنا نظبطهالك.'
+          : 'ال٢٤ ساعة خلصت. لو عايز تكمل وتنشر وظايفك، كلمنا وإحنا نظبطهالك.') + '</p>'
+      + '<span class="num" dir="ltr">' + PHONE + '</span>'
+      + '<a class="btn wa" href="https://wa.me/' + WA + '?text=' + encodeURIComponent('أنا جربت نسخة شغلانة التجريبية وعايز أكمل') + '">كلمنا على واتساب</a>'
+      + '<a class="btn" style="background:#fff;color:var(--ink2);border:1px solid var(--line)" href="tel:' + PHONE + '">اتصل بينا</a>'
+      + '<p class="small" style="margin-top:16px;color:var(--ink2);font-size:13.5px;line-height:1.7">اللي بتاخده لما تكلمنا: وظايفك تنشر باسم شركتك على شغلانة، أو المنصة كلها باسمك ولوجو شركتك — على حسب اللي تحتاجه.</p>'
+      + '<p class="small">شغلانة — وظايف وسيرة ذاتية</p>'
+      + '</div></div>'
+  }
+
+  if (over) { expired(now >= HARD_STOP ? 'hard' : 'day'); return }
+
+  function clock(ms) {
+    var h = Math.floor(ms / 3600000)
+    var m = Math.floor((ms % 3600000) / 60000)
+    if (h <= 0) return m + ' دقيقة'
+    return h + ' ساعة' + (m ? ' و' + m + ' دقيقة' : '')
+  }
+
+  root.innerHTML = '<div class="bar">'
+    + '<span class="t"><span class="dot"></span>نسخة تجريبية — فاضل <b id="left">' + clock(left) + '</b></span>'
+    + '<a href="/shoghlana/#/companies">للشركات</a>'
+    + '</div>'
+    + '<iframe id="app" src="/?demo=1" title="شغلانة" loading="eager"></iframe>'
+
+  // لو الوقت خلص والتاب مفتوح، بنقفل التجربة في وش الزائر على طول
+  var t = setInterval(function () {
+    var n = Date.now()
+    var l = DAY - (n - start)
+    if (n >= HARD_STOP || l <= 0) { clearInterval(t); expired(n >= HARD_STOP ? 'hard' : 'day'); return }
+    var el = document.getElementById('left')
+    if (el) el.textContent = clock(l)
+  }, 30000)
+})()
+</script>
+</body>
+</html>

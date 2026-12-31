@@ -1,0 +1,52 @@
+{
+  "name": "شغلانة — وظائف وسيرة ذاتية",
+  "short_name": "شغلانة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f0e4",
+  "theme_color": "#f4f0e4",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-word-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "/",
+  "scope": "./",
+  "orientation": "portrait",
+  "categories": [
+    "jobs",
+    "business",
+    "productivity"
+  ],
+  "shortcuts": [
+    {
+      "name": "وظائف النهاردة",
+      "url": "./#/today"
+    },
+    {
+      "name": "طلباتي",
+      "url": "./#/apps"
+    },
+    {
+      "name": "السي ڤي",
+      "url": "./#/cv"
+    }
+  ]
+}

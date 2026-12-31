@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hakayatkoki.github.io/shoghlana/sitemap.xml

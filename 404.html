@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شغلانة — وظائف وسيرة ذاتية جاهزة</title>
+<meta name="description" content="شغلانة بتجمع لك وظائف من مصادر مجانية موثوقة، وتنبّهك على الجديد، وتعمل سيرة ذاتية عربي/إنجليزي نص حقيقي، عمود واحد، من غير جداول.">
+<meta name="theme-color" content="#f4f0e4">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="شغلانة">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="preload" href="assets/fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/app.css?v=20261231192208">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="شغلانة">
+<meta property="og:title" content="شغلانة — وظائف النهاردة وسيرة ذاتية جاهزة">
+<meta property="og:description" content="وظائف من مصر والخليج وأوروبا وأمريكا من مصادر مجانية، بتتحدّث كل يوم. وسيرة ذاتية عربي/إنجليزي متوافقة مع أنظمة الشركات.">
+<meta property="og:url" content="https://hakayatkoki.github.io/shoghlana/">
+<meta property="og:image" content="https://hakayatkoki.github.io/shoghlana/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="شغلانة — وظائف وسيرة ذاتية">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="شغلانة — وظائف النهاردة وسيرة ذاتية جاهزة">
+<meta name="twitter:description" content="وظائف من مصر والخليج وأوروبا وأمريكا من مصادر مجانية، وبتتحدّث كل يوم. وسيرة ذاتية نص حقيقي عمود واحد.">
+<meta name="twitter:image" content="https://hakayatkoki.github.io/shoghlana/assets/og.png">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-startup-image" href="assets/splash.png">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/">
+    <span class="brand-mark"><img src="assets/icon-64.png" alt="" width="32" height="32" decoding="async"></span>
+    <span class="brand-text">
+      <strong class="brand-word">شغلانة</strong>
+      <small>وظائف + سيرة ذاتية</small>
+    </span>
+  </a>
+  <nav class="topnav">
+    <a href="#/apps" data-nav="apps">طلباتي</a>
+    <a href="#/alerts" data-nav="alerts">تنبيهاتي</a>
+    <a href="#/companies" data-nav="companies">للشركات</a>
+    <a href="#/order" data-nav="order">اطلب خدمة</a>
+    <a href="#/about" data-nav="about">عن الموقع</a>
+  </nav>
+  <button class="lang-toggle" id="langToggle" type="button" aria-label="Change language" data-no-i18n>English</button>
+</header>
+
+<main id="app" class="app"></main>
+
+<nav class="tabbar">
+  <a href="#/" data-tab="feed"><span class="ico"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>وظائف</a>
+  <a href="#/alerts" data-tab="alerts"><span class="ico"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10.5 20a1.9 1.9 0 0 0 3 0"/></svg></span>تنبيهات<span class="badge" id="alertsBadge" hidden></span></a>
+  <a href="#/cv" data-tab="cv"><span class="ico"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>السيرة</a>
+  <a href="#/saved" data-tab="saved"><span class="ico"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v17l-6-4-6 4z"/></svg></span>محفوظة<span class="badge" id="savedBadge" hidden></span></a>
+  <a href="#/apps" data-tab="apps"><span class="ico"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 10l2.5 2.5L8 15"/><path d="M13 15h4"/></svg></span>طلباتي</a>
+</nav>
+
+<script src="assets/i18n.js?v=20261231192208"></script>
+<script src="assets/license.js?v=20261231210256"></script>
+<script type="module" src="assets/app.js?v=20261231192756"></script>
+<script>
+  document.getElementById('langToggle').addEventListener('click', function () {
+    var i = window.SHOGHLANA_I18N;
+    var next = i.lang === 'ar' ? 'en' : 'ar';
+    i.setLang(next);
+    this.textContent = next === 'ar' ? 'English' : 'عربي';
+    this.setAttribute('aria-label', next === 'ar' ? 'Change language' : 'Change language');
+  });
+  if (window.SHOGHLANA_I18N && window.SHOGHLANA_I18N.lang === 'en') {
+    var b = document.getElementById('langToggle');
+    b.textContent = 'عربي';
+    b.setAttribute('aria-label', 'Change language');
+  }
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}))
+}
+</script>
+<!-- Netlify Forms: الفورمات الحقيقية اللي الطلبات بتوصل عليها. مخفية لأن التطبيق بيرسم الفورم بنفسه. -->
+<form name="post-job" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="post-job">
+  <input name="bot-field">
+  <input name="package"><input name="price"><input name="company"><input name="title">
+  <input name="governorate"><input name="salary"><input name="apply"><input name="email">
+  <input name="phone"><textarea name="note"></textarea>
+</form>
+<form name="service-order" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="service-order">
+  <input name="bot-field">
+  <input name="service"><input name="name"><input name="phone"><textarea name="note"></textarea>
+</form>
+</body>
+</html>

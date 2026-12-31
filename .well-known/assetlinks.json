@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.shoghlana.app",
+    "sha256_cert_fingerprints": ["FE:2E:C2:7C:75:8C:65:EF:61:DE:A3:F3:6C:4D:AF:09:B5:F5:8D:96:5F:11:5C:25:33:A5:62:6B:E4:8A:4E:59"]
+  }
+}]

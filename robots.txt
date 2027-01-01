@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://shoghlana-jobs.netlify.app/sitemap.xml
+Sitemap: https://hakayatkoki.github.io/shoghlana/sitemap.xml

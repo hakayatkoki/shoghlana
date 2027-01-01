@@ -1,15 +1,13 @@
 {
   "order": {
     "vodafone": "",
-    "whatsapp": "201098656650",
-    "email": "Akram_ahmed_eng86@yahoo.com"
+    "whatsapp": "201098656650"
   },
   "companyPost": {
     "price": "300",
     "currency": "ج.م",
     "days": 30,
     "vodafone": "",
-    "email": "Akram_ahmed_eng86@yahoo.com",
     "packages": [
       {
         "id": "basic",

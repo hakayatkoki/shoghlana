@@ -4,9 +4,6 @@ const $ = (sel, root = document) => root.querySelector(sel)
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)]
 const app = $('#app')
 
-/* رقم المحفظة مابقاش على الصفحات — بيتبعت في الشات بعد تأكيد الطلب */
-const PAY_NOTE = 'هيوصلك رقم المحفظة في الشات بعد تأكيد الطلب'
-
 /* ---------------- storage ---------------- */
 const store = {
   get(key, fallback) {
@@ -612,6 +609,14 @@ function todayJobs() {
   todayCache = { key: t, jobs }
   return jobs
 }
+// لو مفيش وظيفة بتاريخ النهاردة، الشاشة مابتقفش فاضية — بنعرض أحدث اللي نزل
+function recentJobs(n) {
+  return (state.jobs || [])
+    .filter((j) => j.publishedAt)
+    .sort((a, b) => new Date(b.publishedAt || 0) - new Date(a.publishedAt || 0))
+    .slice(0, n || 40)
+}
+
 function unreadToday() {
   const t = todayKey()
   if (store.get('todaySeen', '') === t) return 0
@@ -1092,7 +1097,13 @@ function feedChipsHTML(v) {
         ${v.shown.length ? `<button class="linkbtn" id="selAll">علّم على الكل</button>` : ''}
       </span>
     </div>
-    ${!state.loading ? `<div class="todayline">${(function(){ const tn = todayJobs().length; return tn ? `${jobsLabel(tn)} ${T('نزلت النهاردة', 'posted today')} · <a href="#/today">${T('شوفها', 'See them')}</a>` : T('مفيش جديد النهاردة', 'Nothing new today'); })()}</div>` : ''}`
+    ${!state.loading ? `<div class="todayline">${(function(){
+      const tn = todayJobs().length
+      if (tn) return `${jobsLabel(tn)} ${T('نزلت النهاردة', 'posted today')} · <a href="#/today">${T('شوفها', 'See them')}</a>`
+      const rc = recentJobs(40).length
+      if (rc) return `${jobsLabel(rc)} ${T('أحدث وظايف نزلت', 'latest jobs posted')} · <a href="#/today">${T('شوفها', 'See them')}</a>`
+      return T('بنحدّث الوظايف كل يوم الصبح', 'We update jobs every morning')
+    })()}</div>` : ''}`
 }
 
 function feedTailHTML(v) {
@@ -2330,17 +2341,23 @@ function toggleSel(id) {
 }
 
 function renderToday() {
-  const all = todayJobs().sort((a, b) => new Date(b.publishedAt || 0) - new Date(a.publishedAt || 0))
+  const todays = todayJobs().sort((a, b) => new Date(b.publishedAt || 0) - new Date(a.publishedAt || 0))
+  // مفيش جديد النهاردة؟ بنعرض أحدث اللي نزل ونقول إنه أحدث — مش شاشة فاضية
+  const fallback = todays.length === 0
+  const all = fallback ? recentJobs(400).sort((a, b) => new Date(b.publishedAt || 0) - new Date(a.publishedAt || 0)) : todays
   const shownN = Math.min(state.todayLimit || 40, all.length)
   const list = all.slice(0, shownN)
   store.set('todaySeen', todayKey())
   const dfull = dtf(isEn() ? 'en-GB' : 'ar-EG', { timeZone: TZ, dateStyle: 'full' })
   const dateAr = dfull ? dfull.format(new Date()) : ''
+  const newest = all[0] && all[0].publishedAt ? (dtf(isEn() ? 'en-GB' : 'ar-EG', { timeZone: TZ, dateStyle: 'medium' }) || { format: () => '' }).format(new Date(all[0].publishedAt)) : ''
+  const head = fallback
+    ? `<div class="pagehead"><h1>${T('أحدث الوظايف', 'Latest jobs')}</h1><p>${T(`مفيش جديد النهاردة — دي أحدث الوظايف اللي نزلت${newest ? `، آخرها ${esc(newest)}` : ''}. بنحدّث كل يوم الصبح.`, `Nothing new today — these are the most recently posted jobs${newest ? `, newest ${esc(newest)}` : ''}. We update every morning.`)}</p></div>`
+    : `<div class="pagehead"><h1>وظائف النهاردة</h1><p>${esc(dateAr)} · اللي نزل النهاردة بس.</p></div>`
   app.innerHTML = `
-    <div class="pagehead"><h1>وظائف النهاردة</h1><p>${esc(dateAr)} · اللي نزل النهاردة بس.</p></div>
-    ${list.length ? `<div class="job-list">${list.map((j) => jobCard(j, true)).join('')}</div>
-      ${all.length > shownN ? `<button class="btn secondary block" id="todayMore" style="margin-top:12px">هات الباقي (${all.length - shownN})</button>` : ''}`
-      : `<div class="empty"><div class="big"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></div><p>النهاردة لسه مفيش وظائف جديدة نزلت في المصادر. بنحدّث كل يوم الصبح، والوظائف القديمة مش بتتحسب هنا.</p></div>`}
+    ${head}
+    <div class="job-list">${list.map((j) => jobCard(j, true)).join('')}</div>
+    ${all.length > shownN ? `<button class="btn secondary block" id="todayMore" style="margin-top:12px">هات الباقي (${all.length - shownN})</button>` : ''}
 `
   const more = $('#todayMore')
   if (more) more.onclick = () => { state.todayLimit = (state.todayLimit || 40) + 60; renderToday(); }
@@ -2440,7 +2457,22 @@ function fmtDate(iso) {
 const ORDER_SERVICES = ['لوجو أو هوية بصرية', 'سيرة ذاتية مصممة (PDF)', 'منشورات سوشيال ميديا', 'ريل / فيديو قصير', 'موقع أو لاندنج بيدج']
 
 function orderConfig() {
-  return (window.SHOGHLANA_CFG && window.SHOGHLANA_CFG.order) || { vodafone: '', whatsapp: '201098656650', email: 'Akram_ahmed_eng86@yahoo.com' }
+  return (window.SHOGHLANA_CFG && window.SHOGHLANA_CFG.order) || { vodafone: '', whatsapp: '201098656650', email: '' }
+}
+
+// بريد أكرم مش سلسلة في الكود ولا في config.json — بيترسم في الماركب كـ mailto بس،
+// والكود بيقراه من الصفحة. كده القناة شغالة والملفات اللي بتتقرا بالآلة نضيفة.
+function ownerEmail() {
+  const a = document.getElementById('ownerMail')
+  return a ? String(a.getAttribute('href') || '').replace(/^mailto:/, '') : ''
+}
+
+// رقم المحفظة مش مكتوب في الملفات العامة (config.json بيتقرا بالآلة وبيتزحف عليه).
+// لو الرقم مش متحدد، الجملة بتقول للزائر إنه بيوصله على واتساب — بدل سطر فاضي.
+function payTo() {
+  const cfg = orderConfig()
+  if (cfg.vodafone) return `${payTo()}`
+  return `<b>${T('الرقم اللي بنبعتهولك على واتساب', 'the number we send you on WhatsApp')}</b>`
 }
 
 // كل طلب حقيقي لازم يوصل لأكرم، مش يفضل على جهاز الزائر.
@@ -2468,8 +2500,9 @@ async function submitForm(formName, fields, opts = {}) {
     // تترسم الأول وتفضل في تاريخ المتصفح — تاب فاضي أو صفحة ضايعة أسوأ من مفيش تاب.
     return { ok: false, route: 'whatsapp', url }
   }
-  if (cfg.email) {
-    location.href = `mailto:${cfg.email}?subject=${encodeURIComponent(opts.title || 'طلب من شغلانة')}&body=${encodeURIComponent(text)}`
+  const mail = cfg.email || ownerEmail()
+  if (mail) {
+    location.href = `mailto:${mail}?subject=${encodeURIComponent(opts.title || 'طلب من شغلانة')}&body=${encodeURIComponent(text)}`
     return { ok: false, route: 'mailto' }
   }
   return { ok: false, route: 'none' }
@@ -2484,7 +2517,7 @@ function openOrderSheet(preset) {
     <div class="backdrop"></div>
     <div class="panel">
       <h2>طلب خدمة</h2>
-      <p class="tiny muted" style="margin-top:0">اكتب اللي محتاجه، والطلب بيوصل لأكرم على طول. الدفع فودافون كاش على <b dir="ltr">${PAY_NOTE}</b> بعد ما تتفقوا على السعر.</p>
+      <p class="tiny muted" style="margin-top:0">اكتب اللي محتاجه، والطلب بيوصل لأكرم على طول. الدفع فودافون كاش على ${payTo()} بعد ما تتفقوا على السعر.</p>
       <label class="field"><span>الخدمة</span>
         <select id="ordService">${ORDER_SERVICES.map((x) => `<option ${preset === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>
       </label>
@@ -2498,7 +2531,7 @@ function openOrderSheet(preset) {
         <button class="btn secondary" id="ordMail">${T('ابعت على الإيميل', 'Send by email')}</button>
         <button class="btn secondary" id="ordCopy">انسخ الطلب</button>
       </div>
-      <p class="tiny muted">الدفع: فودافون كاش على ${PAY_NOTE} — بعد الاتفاق على السعر، وقبل التسليم.</p>
+      <p class="tiny muted">الدفع: فودافون كاش على ${esc(cfg.vodafone)} — بعد الاتفاق على السعر، وقبل التسليم.</p>
       <button class="btn ghost block" id="ordClose">إغلاق</button>
     </div>`
   document.body.appendChild(sheet)
@@ -2566,7 +2599,7 @@ function openOrderSheet(preset) {
   }
   sheet.querySelector('#ordMail').onclick = () => {
     if (!check()) return
-    const to = cfg.email || 'Akram_ahmed_eng86@yahoo.com'
+    const to = cfg.email || ownerEmail()
     const subject = 'طلب خدمة من شغلانة'
     location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text())}`
   }
@@ -2647,7 +2680,7 @@ function renderPricing() {
         <a class="btn block" href="#/post-job/${encodeURIComponent(p.id)}">${T('اختار الباقة', 'Choose this')}</a>
       </section>`).join('')}
     </div>
-    <p class="tiny muted" style="text-align:center;margin-top:12px">${T('الدفع فودافون كاش على', 'Payment by Vodafone Cash to')} <b dir="ltr">${PAY_NOTE}</b></p>`
+    <p class="tiny muted" style="text-align:center;margin-top:12px">${T('الدفع فودافون كاش على', 'Payment by Vodafone Cash to')} ${payTo()}</p>`
 }
 
 
@@ -2688,7 +2721,7 @@ function renderServiceOffer() {
       <ol class="offer-steps">
         <li>${T('تبعتلنا الوظيفة على واتساب: الشغلانة، المكان، والمتطلبات.', 'Send us the job on WhatsApp: the role, the place, and the requirements.')}</li>
         <li>${T('نبعتلك الإعلان مكتوب قبل النشر، تعدّله براحتك.', 'We send you the ad written before it goes out; change what you like.')}</li>
-        <li>${T('تدفع فودافون كاش على', 'You pay by Vodafone Cash to')} <b dir="ltr">${PAY_NOTE}</b>.</li>
+        <li>${T('تدفع فودافون كاش على', 'You pay by Vodafone Cash to')} ${payTo()}.</li>
         <li>${T('بننشر خلال ساعات من تأكيد الدفع — مش فورًا.', 'We publish within hours of the payment being confirmed — not instantly.')}</li>
       </ol>
       <p class="tiny muted" style="margin:8px 0 0"><a href="#/posting-terms">${T('شروط النشر والاسترداد', 'Publishing and refund terms')}</a></p>
@@ -2716,7 +2749,7 @@ function renderMyOrder() {
   app.innerHTML = `<div class="pagehead"><h1>${T('طلبك', 'Your order')}</h1><p>${T('رقم الطلب', 'Order number')} <b dir="ltr">${esc(o.no || no)}</b>${dateStr ? ` · ${esc(dateStr)}` : ''}</p></div>
     <section class="card">
       <div class="state state--wait">${T('بانتظار التحويل', 'Waiting for the transfer')}</div>
-      <p class="small muted" style="margin:6px 0 12px">${T('حوّل', 'Send')} <b>${esc(o.price || '')} ${T('ج.م', 'EGP')}</b> ${T('فودافون كاش على', 'by Vodafone Cash to')} <b dir="ltr">${PAY_NOTE}</b> ${T('واكتب رقم الطلب في رسالة التحويل. بنأكد التحويلات من ٩ الصبح لـ٩ بالليل — وعادة في خلال ساعة، وبعدها الإعلان ينزل.', 'and put the order number in the transfer message. We confirm transfers 9am to 9pm, usually within the hour, and the ad goes live after that.')}</p>
+      <p class="small muted" style="margin:6px 0 12px">${T('حوّل', 'Send')} <b>${esc(o.price || '')} ${T('ج.م', 'EGP')}</b> ${T('فودافون كاش على', 'by Vodafone Cash to')} ${payTo()} ${T('واكتب رقم الطلب في رسالة التحويل. بنأكد التحويلات من ٩ الصبح لـ٩ بالليل — وعادة في خلال ساعة، وبعدها الإعلان ينزل.', 'and put the order number in the transfer message. We confirm transfers 9am to 9pm, usually within the hour, and the ad goes live after that.')}</p>
       <a class="btn block" href="https://wa.me/${wa}?text=${encodeURIComponent('أنا حوّلت طلب رقم ' + (o.no || no) + ' — ' + (o.company || ''))}" target="_blank" rel="noopener">${T('قولنا إنك حوّلت', 'Tell us you sent it')}</a>
     </section>
     <section class="card">
@@ -2777,7 +2810,7 @@ function renderCompanies() {
         <li>${T('كل متقدم بيبعتلك على الإيميل أو اللينك اللي تكتبه إنت — مفيش وسيط.', 'Every applicant reaches you on your own email or link — no middleman.')}</li>
         <li>${T('الوظيفة مابتظهرش غير بعد تأكيد الدفع.', 'The job only goes live after the payment is confirmed.')}</li>
       </ul>
-      <p class="tiny muted" style="margin-bottom:0">${T('الباقات من', 'Packages from')} <b>${esc(pkgMoney(cheapest))}</b> · ${T('الدفع فودافون كاش على', 'payment by Vodafone Cash to')} <b dir="ltr">${PAY_NOTE}</b></p>
+      <p class="tiny muted" style="margin-bottom:0">${T('الباقات من', 'Packages from')} <b>${esc(pkgMoney(cheapest))}</b> · ${T('الدفع فودافون كاش على', 'payment by Vodafone Cash to')} ${payTo()}</p>
     </section>
     <a class="btn block" href="#/service" style="margin-top:12px">${T('مش فاضي تنشر بنفسك؟ إحنا نعملها — من ١٠٠٠ ج.م', 'No time to post it yourself? We do it — from 1,000 EGP')}</a>
     <a class="btn secondary block" href="#/pricing" style="margin-top:8px">${T('انشر وظيفتك على شغلانة — الأسعار', 'Post your job on Shoghlana — prices')}</a>
@@ -2816,7 +2849,7 @@ function renderPostJob() {
       <button class="btn secondary block" id="pjPreview">${T('شوف شكل الإعلان قبل الدفع', 'See the listing before you pay')}</button>
       <div id="pjPreviewBox" hidden style="margin:10px 0"></div>
       <button class="btn block" id="pjSend">${T('ابعت الطلب', 'Send the request')} · <span id="pjPrice">${esc(pkgMoney(picked))}</span></button>
-      <p class="tiny muted" style="margin-bottom:0">${T('الدفع فودافون كاش على', 'Payment by Vodafone Cash to')} <b dir="ltr">${PAY_NOTE}</b> · ${T('الوظيفة بتظهر خلال ساعات من تأكيد الدفع — مش فورًا.', 'The job goes live within hours of the payment being confirmed — not instantly.')}</p>
+      <p class="tiny muted" style="margin-bottom:0">${T('الدفع فودافون كاش على', 'Payment by Vodafone Cash to')} ${payTo()} · ${T('الوظيفة بتظهر خلال ساعات من تأكيد الدفع — مش فورًا.', 'The job goes live within hours of the payment being confirmed — not instantly.')}</p>
       <p class="tiny" style="margin-bottom:0"><a href="#/posting-terms">${T('شروط النشر والاسترداد', 'Publishing and refund terms')}</a></p>
     </section>`
   $$('#pjPkgs .pkg-opt').forEach((b) => b.onclick = () => {
@@ -2900,10 +2933,10 @@ function renderPostJob() {
       <p class="orderno">${T('رقم الطلب', 'Order number')} <b dir="ltr">${esc(orderNo)}</b></p>
       <p class="tiny muted" style="margin-top:0">${T('اكتب الرقم ده في رسالة التحويل، وارجع ليه في أي وقت من اللينك اللي تحت.', 'Put this number in the transfer message, and come back to it any time from the link below.')}</p>
       <p>${sentOk
-        ? T(`وصلنا طلب نشر «${esc(title)}» — باقة ${esc(pkgLabel(picked, 'name'))} بـ${fee}. حوّل ${fee} فودافون كاش على <b dir="ltr">${PAY_NOTE}</b>، وأول ما الدفع يتأكد الوظيفة تنزل في الفيد.`,
-          `We received your request to post «${esc(title)}» — ${esc(pkgLabel(picked, 'name'))} package at ${fee}. Send ${fee} by Vodafone Cash to <b dir="ltr">${PAY_NOTE}</b>; the job goes live once the payment is confirmed.`)
-        : T(`الطلب متحفظ عندك على الجهاز، ولسه ما وصلناش. فتحنا لك واتساب والطلب مكتوب جوه — لو مفتحش، اضغط «افتح واتساب» تحت. حوّل ${fee} فودافون كاش على <b dir="ltr">${PAY_NOTE}</b>.`,
-          `Your request is saved on this device and has not reached us yet. WhatsApp opened with it written — if it did not open, use “Open WhatsApp” below. Send ${fee} by Vodafone Cash to <b dir="ltr">${PAY_NOTE}</b>.`)}</p>
+        ? T(`وصلنا طلب نشر «${esc(title)}» — باقة ${esc(pkgLabel(picked, 'name'))} بـ${fee}. حوّل ${fee} فودافون كاش على ${payTo()}، وأول ما الدفع يتأكد الوظيفة تنزل في الفيد.`,
+          `We received your request to post «${esc(title)}» — ${esc(pkgLabel(picked, 'name'))} package at ${fee}. Send ${fee} by Vodafone Cash to ${payTo()}; the job goes live once the payment is confirmed.`)
+        : T(`الطلب متحفظ عندك على الجهاز، ولسه ما وصلناش. فتحنا لك واتساب والطلب مكتوب جوه — لو مفتحش، اضغط «افتح واتساب» تحت. حوّل ${fee} فودافون كاش على ${payTo()}.`,
+          `Your request is saved on this device and has not reached us yet. WhatsApp opened with it written — if it did not open, use “Open WhatsApp” below. Send ${fee} by Vodafone Cash to ${payTo()}.`)}</p>
       <button class="btn" id="pjCopyAgain">${T('انسخ الطلب تاني', 'Copy the request again')}</button>
       <button class="btn secondary" id="pjMail">${T('ابعت بالإيميل', 'Send by email')}</button>
       <button class="btn" id="pjWhats">${sentOk ? T('ابعت نسخة على واتساب', 'Send a copy on WhatsApp') : T('ابعتها على واتساب دلوقتي', 'Send it on WhatsApp now')}</button>
@@ -2961,7 +2994,7 @@ function renderOrderPage() {
   app.innerHTML = `
     <div class="pagehead"><h1>اطلب خدمة</h1><p>تصميم أو موقع أو ريل — الطلب بيوصل لأكرم على طول.</p></div>
     <section class="card">
-      <p style="margin-top:0">اختار الخدمة واكتب تفاصيلك، وهيوصلك رد بالسعر والمدة. الدفع فودافون كاش على <b dir="ltr">${PAY_NOTE}</b> بعد الاتفاق.</p>
+      <p style="margin-top:0">اختار الخدمة واكتب تفاصيلك، وهيوصلك رد بالسعر والمدة. الدفع فودافون كاش على <b dir="ltr">${esc(orderConfig().vodafone)}</b> بعد الاتفاق.</p>
       <button class="btn block" id="orderBtnPage">ابدأ الطلب</button>
     </section>
     <section class="card" style="margin-top:12px">
@@ -3149,7 +3182,7 @@ function renderDemo() {
         <li>${T('المرشح بيقدّم في خطوتين — مفيش تسجيل ولا حساب.', 'Candidates apply in two taps — no signup, no account.')}</li>
         <li>${T('التقديم بيوصلك على إيميلك إنت — مفيش وسيط.', 'Applications reach your own inbox — no middleman.')}</li>
       </ul>
-      <p class="tiny muted" style="margin:10px 0 0">${T('الدفع فودافون كاش على', 'Payment by Vodafone Cash to')} <b dir="ltr">${PAY_NOTE}</b></p>
+      <p class="tiny muted" style="margin:10px 0 0">${T('الدفع فودافون كاش على', 'Payment by Vodafone Cash to')} ${payTo()}</p>
     </section>`
 }
 
@@ -3163,9 +3196,9 @@ function renderPro() {
       <div class="lock-price">${T('٢٩٩ ج.م', '299 EGP')} <span>/ ${T('سنة', 'year')}</span></div>
       <a class="btn block" href="https://wa.me/${BUY.whatsapp}?text=${buyText}" target="_blank" rel="noopener">${T('اشتري بفودافون كاش', 'Buy with Vodafone Cash')}</a>
       <div class="lock-alt">
-        <a href="mailto:Akram_ahmed_eng86@yahoo.com?subject=${encodeURIComponent('تفعيل شغلانة')}">${T('إيميل', 'Email')}</a>
+        <a href="mailto:${ownerEmail()}?subject=${encodeURIComponent('تفعيل شغلانة')}">${T('إيميل', 'Email')}</a>
       </div>
-      <p class="tiny muted">${T('الدفع فودافون كاش على', 'Payment by Vodafone Cash to')} <b>${PAY_NOTE}</b> — ${T('وبعدها بيوصلك كود التفعيل.', 'you get the activation code right after.')}</p>
+      <p class="tiny muted">${T('الدفع فودافون كاش على', 'Payment by Vodafone Cash to')} ${payTo()} — ${T('وبعدها بيوصلك كود التفعيل.', 'you get the activation code right after.')}</p>
       <div class="lock-code">
         <label class="field"><span>${T('عندك كود؟', 'Have a code?')}</span>
           <input id="licCode" type="text" dir="ltr" placeholder="SHGA-XXXX-XXXX-XXXX-XXXX" autocomplete="off"></label>

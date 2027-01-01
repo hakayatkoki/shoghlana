@@ -2,6 +2,7 @@ build: 7258dd57b46d
 mode: daily (changed only)
 jobs: 3200
 new job pages: 0
+changed static files: 15 (config.json, demo/index.html, jobs/index.html, jobs-today.json, jobs/writing/index.html, jobs/design/index.html, jobs/finance/index.html, jobs/hr/index.html)
 removed job pages: 0
 live compared against: https://hakayatkoki.github.io/shoghlana
 

@@ -2515,7 +2515,7 @@ function ownerEmail() {
 
 // رقم المحفظة: **مكان واحد في الكود** — مش في config.json (بيتقرا بالآلة وبيتزحف عليه).
 // بيظهر على شاشات الشراء بس: الـ٢٩٩، ونشر الوظيفة بسعر ثابت، وصفحة الطلب.
-const WALLET = '01098656650'
+const WALLET = ''
 function walletNo() { return orderConfig().vodafone || WALLET }
 // للصفحات العامة: من غير رقم — الزائر بيوصله على تليجرام
 function payTo() {
@@ -2525,7 +2525,7 @@ function payTo() {
 }
 // لشاشة شراء بسعر ثابت: الرقم لازم يبان عشان الشركة تحوّل وترجع بنفسها
 function payFixed() {
-  return `<b dir="ltr">${esc(walletNo())}</b>`
+  return `<a class="btn ghost block" href="https://t.me/HakayatKokiOrdersBot?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B1%D9%82%D9%85%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D9%84%D8%B4%D8%BA%D9%84%D8%A7%D9%86%D8%A9" target="_blank" rel="noopener">${T('اطلب رقم الدفع على تليجرام ↗','Get the payment number on Telegram ↗')}</a>`
 }
 
 // كل طلب حقيقي لازم يوصل لأكرم، مش يفضل على جهاز الزائر.
@@ -3174,7 +3174,7 @@ function renderPro() {
       <div class="lock-alt">
         <a href="mailto:${ownerEmail()}?subject=${encodeURIComponent('تفعيل شغلانة')}">${T('إيميل', 'Email')}</a>
       </div>
-      <p class="tiny muted">${T('الدفع فودافون كاش على', 'Payment by Vodafone Cash to')} <b dir="ltr">${esc(walletNo())}</b> — ${T('وبعدها بيوصلك كود التفعيل.', 'you get the activation code right after.')}</p>
+      <p class="tiny muted">${T('الدفع فودافون كاش على', 'Payment by Vodafone Cash to')} <a class="btn ghost block" href="https://t.me/HakayatKokiOrdersBot?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B1%D9%82%D9%85%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D9%84%D8%B4%D8%BA%D9%84%D8%A7%D9%86%D8%A9" target="_blank" rel="noopener">${T('اطلب رقم الدفع على تليجرام ↗','Get the payment number on Telegram ↗')}</a> — ${T('وبعدها بيوصلك كود التفعيل.', 'you get the activation code right after.')}</p>
       <div class="lock-code">
         <label class="field"><span>${T('عندك كود؟', 'Have a code?')}</span>
           <input id="licCode" type="text" dir="ltr" placeholder="SHGA-XXXX-XXXX-XXXX-XXXX" autocomplete="off"></label>

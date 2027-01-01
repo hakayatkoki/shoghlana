@@ -1,5 +1,5 @@
 /* شغلانة — service worker: offline shell + fast repeat visits */
-const V = 'shoghlana-vce1a98612029'
+const V = 'shoghlana-v6aae133f27c9'
 const SHELL = [
   './', './index.html', './assets/app.css', './assets/app.js', './assets/license.js',
   './assets/icon-192.png', './assets/icon-64.png', './assets/icon-word-512.png', './assets/icon-512-maskable.png', './assets/favicon-32.png', './favicon.ico', './manifest.webmanifest',

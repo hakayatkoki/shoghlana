@@ -3186,7 +3186,7 @@ function renderPro() {
       <div class="lock-alt">
         <a href="mailto:${ownerEmail()}?subject=${encodeURIComponent('تفعيل شغلانة')}">${T('إيميل', 'Email')}</a>
       </div>
-      <p class="tiny muted">${T('الدفع فودافون كاش على', 'Payment by Vodafone Cash to')} ${payTo()} — ${T('وبعدها بيوصلك كود التفعيل.', 'you get the activation code right after.')}</p>
+      <p class="tiny muted">${T('الدفع فودافون كاش على', 'Payment by Vodafone Cash to')} <b dir="ltr">01098656650</b> — ${T('وبعدها بيوصلك كود التفعيل.', 'you get the activation code right after.')}</p>
       <div class="lock-code">
         <label class="field"><span>${T('عندك كود؟', 'Have a code?')}</span>
           <input id="licCode" type="text" dir="ltr" placeholder="SHGA-XXXX-XXXX-XXXX-XXXX" autocomplete="off"></label>

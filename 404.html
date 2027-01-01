@@ -85,18 +85,5 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}))
 }
 </script>
-<!-- Netlify Forms: الفورمات الحقيقية اللي الطلبات بتوصل عليها. مخفية لأن التطبيق بيرسم الفورم بنفسه. -->
-<form name="post-job" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
-  <input type="hidden" name="form-name" value="post-job">
-  <input name="bot-field">
-  <input name="package"><input name="price"><input name="company"><input name="title">
-  <input name="governorate"><input name="salary"><input name="apply"><input name="email">
-  <input name="phone"><textarea name="note"></textarea>
-</form>
-<form name="service-order" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
-  <input type="hidden" name="form-name" value="service-order">
-  <input name="bot-field">
-  <input name="service"><input name="name"><input name="phone"><textarea name="note"></textarea>
-</form>
 </body>
 </html>

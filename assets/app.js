@@ -2485,13 +2485,7 @@ function formText(title, fields) {
   return lines.join('\n')
 }
 async function submitForm(formName, fields, opts = {}) {
-  let ok = false
-  try {
-    const body = new URLSearchParams({ 'form-name': formName, ...fields })
-    const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() })
-    ok = r.ok
-  } catch (e) { ok = false }
-  if (ok) return { ok: true, route: 'form' }
+  // مفيش POST خالص: الاستضافة مابتدعمش فورمات، فالطلب بيروح على واتساب مباشرة.
   const cfg = orderConfig()
   const text = opts.text || formText(opts.title || 'طلب من شغلانة', fields)
   if (cfg.whatsapp) {
@@ -2577,14 +2571,11 @@ function openOrderSheet(preset) {
     const res = await submitForm('service-order', { service: svc, name, phone, note, page: location.href }, { title: 'طلب خدمة من شغلانة', text: text() })
     ordSend.disabled = false
     ordSend.textContent = keep
-    if (res.ok) {
-      setStatus(T('وصل الطلب. أكرم هيرد عليك على الرقم اللي كتبته.', 'Request received. Akram will reply on the number you gave.'), true)
-      sheet.querySelector('#ordNote').value = ''
-    } else if (res.route === 'whatsapp') {
-      setStatus(T('الفورم مش شغال على الاستضافة دي، فبنجهّز لك واتساب والطلب مكتوب جوه — دوس إرسال هناك وهيوصل لأكرم على طول.', 'This form cannot post on this host, so WhatsApp opens with your request already written — press send there and it reaches Akram.'), false)
+    if (res.route === 'whatsapp') {
+      setStatus(T('بنجهّز لك واتساب والطلب مكتوب جوه — دوس إرسال هناك وهيوصل لأكرم على طول.', 'WhatsApp opens with your request already written — press send there and it reaches Akram.'), false)
       setTimeout(() => { if (res.url) location.href = res.url }, 700)
     } else if (res.route === 'mailto') {
-      setStatus(T('الفورم مش شغال على الاستضافة دي، ففتحنا لك الإيميل والطلب مكتوب جوه — ابعته وهيوصل.', 'This form cannot post on this host, so your email app opened with the request written — send it and it arrives.'), false)
+      setStatus(T('فتحنا لك الإيميل والطلب مكتوب جوه — ابعته وهيوصل.', 'Your email app opened with the request written — send it and it arrives.'), false)
     } else {
       setStatus(T('الإرسال ما نجحش. انسخ الطلب وابعته على واتساب من الزرار اللي تحت.', 'Sending failed. Copy the request and send it on WhatsApp with the button below.'), false)
     }
@@ -2924,22 +2915,19 @@ function renderPostJob() {
       note: v('#pjNote'),
       page: location.href,
     }, { title: `طلب نشر وظيفة — ${title}`, text: lines })
-    const sentOk = sentRes.ok
+    const ready = sentRes.route === 'whatsapp' || sentRes.route === 'mailto'
     // النسخ للكليبورد بعد الإرسال — عمره ما يعطّل الطلب
     try { await Promise.race([navigator.clipboard.writeText(lines), new Promise((r) => setTimeout(r, 1200))]) } catch (e) {}
     const fee = esc(pkgMoney(picked))
-    app.innerHTML = `<div class="empty"><div class="big">${sentOk ? '✓' : '!'}</div>
-      <h3>${sentOk ? T('وصل الطلب', 'Request received') : T('الإرسال ما نجحش', 'Sending failed')}</h3>
+    app.innerHTML = `<div class="empty"><div class="big">${ready ? '✓' : '!'}</div>
+      <h3>${ready ? T('طلبك جاهز — ابعته على واتساب', 'Your request is ready — send it on WhatsApp') : T('الإرسال ما نجحش', 'Sending failed')}</h3>
       <p class="orderno">${T('رقم الطلب', 'Order number')} <b dir="ltr">${esc(orderNo)}</b></p>
       <p class="tiny muted" style="margin-top:0">${T('اكتب الرقم ده في رسالة التحويل، وارجع ليه في أي وقت من اللينك اللي تحت.', 'Put this number in the transfer message, and come back to it any time from the link below.')}</p>
-      <p>${sentOk
-        ? T(`وصلنا طلب نشر «${esc(title)}» — باقة ${esc(pkgLabel(picked, 'name'))} بـ${fee}. حوّل ${fee} فودافون كاش على ${payTo()}، وأول ما الدفع يتأكد الوظيفة تنزل في الفيد.`,
-          `We received your request to post «${esc(title)}» — ${esc(pkgLabel(picked, 'name'))} package at ${fee}. Send ${fee} by Vodafone Cash to ${payTo()}; the job goes live once the payment is confirmed.`)
-        : T(`الطلب متحفظ عندك على الجهاز، ولسه ما وصلناش. فتحنا لك واتساب والطلب مكتوب جوه — لو مفتحش، اضغط «افتح واتساب» تحت. حوّل ${fee} فودافون كاش على ${payTo()}.`,
-          `Your request is saved on this device and has not reached us yet. WhatsApp opened with it written — if it did not open, use “Open WhatsApp” below. Send ${fee} by Vodafone Cash to ${payTo()}.`)}</p>
+      <p>${T(`طلب نشر «${esc(title)}» — باقة ${esc(pkgLabel(picked, 'name'))} بـ${fee}. الطلب محفوظ عندك على الجهاز والرسالة جاهزة في واتساب — اضغط «ابعتها على واتساب» ودوس إرسال، وهيوصلك لأكرم على طول. حوّل ${fee} فودافون كاش على ${payTo()}.`,
+        `Your posting request for «${esc(title)}» — ${esc(pkgLabel(picked, 'name'))} package at ${fee}. It is saved on this device and the message is ready in WhatsApp — press “Send it on WhatsApp” and send, and it reaches Akram. Send ${fee} by Vodafone Cash to ${payTo()}.`)}</p>
       <button class="btn" id="pjCopyAgain">${T('انسخ الطلب تاني', 'Copy the request again')}</button>
       <button class="btn secondary" id="pjMail">${T('ابعت بالإيميل', 'Send by email')}</button>
-      <button class="btn" id="pjWhats">${sentOk ? T('ابعت نسخة على واتساب', 'Send a copy on WhatsApp') : T('ابعتها على واتساب دلوقتي', 'Send it on WhatsApp now')}</button>
+      <button class="btn" id="pjWhats">${T('ابعتها على واتساب دلوقتي', 'Send it on WhatsApp now')}</button>
       <a class="btn secondary" href="#/my-order/${encodeURIComponent(orderNo)}">${T('افتح الطلب', 'Open the order')}</a>
       <a class="btn secondary" href="#/companies">${T('رجوع', 'Back')}</a></div>`
     const ca = $('#pjCopyAgain')

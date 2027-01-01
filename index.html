@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
 <link rel="preload" href="assets/fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/app.css?v=d536f922116d">
+<link rel="stylesheet" href="assets/app.css?v=ce1a98612029">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="شغلانة">
 <meta property="og:title" content="شغلانة — وظائف النهاردة وسيرة ذاتية جاهزة">
@@ -63,9 +63,9 @@
   <a href="#/apps" data-tab="apps"><span class="ico"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 10l2.5 2.5L8 15"/><path d="M13 15h4"/></svg></span>طلباتي</a>
 </nav>
 
-<script src="assets/i18n.js?v=d536f922116d"></script>
-<script src="assets/license.js?v=d536f922116d"></script>
-<script type="module" src="assets/app.js?v=d536f922116d"></script>
+<script src="assets/i18n.js?v=ce1a98612029"></script>
+<script src="assets/license.js?v=ce1a98612029"></script>
+<script type="module" src="assets/app.js?v=ce1a98612029"></script>
 <script>
   document.getElementById('langToggle').addEventListener('click', function () {
     var i = window.SHOGHLANA_I18N;
@@ -85,19 +85,6 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}))
 }
 </script>
-<!-- Netlify Forms: الفورمات الحقيقية اللي الطلبات بتوصل عليها. مخفية لأن التطبيق بيرسم الفورم بنفسه. -->
-<form name="post-job" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
-  <input type="hidden" name="form-name" value="post-job">
-  <input name="bot-field">
-  <input name="package"><input name="price"><input name="company"><input name="title">
-  <input name="governorate"><input name="salary"><input name="apply"><input name="email">
-  <input name="phone"><textarea name="note"></textarea>
-</form>
-<form name="service-order" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
-  <input type="hidden" name="form-name" value="service-order">
-  <input name="bot-field">
-  <input name="service"><input name="name"><input name="phone"><textarea name="note"></textarea>
-</form>
 <a id="ownerMail" href="mailto:Akram_ahmed_eng86@yahoo.com" hidden aria-hidden="true"></a>
 </body>
 </html>

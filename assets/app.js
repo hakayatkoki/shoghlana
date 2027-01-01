@@ -1113,6 +1113,43 @@ function feedChipsHTML(v) {
     })()}</div>` : ''}`
 }
 
+/* عدّاد مجهول: أرقام يومية بس — مفيش كوكيز، مفيش تعريف بأي شخص، ومش بيعطّل الصفحة. */
+let __anonHome = false
+function anonHit(key) {
+  try {
+    const B = 'https://abacus.jasoncameron.dev', NS = 'shoghlana-analytics'
+    const d = new Date()
+    const day = d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2)
+    fetch(`${B}/hit/${NS}/${key}-${day}`, { mode: 'no-cors', cache: 'no-store' }).catch(() => {})
+  } catch (e) {}
+}
+
+function wireEmployerCard() {
+  const card = document.querySelector('#feedTail #empCard')
+  if (!card) return
+  if (!__anonHome) { __anonHome = true; anonHit('homeviews') }
+  try {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) { anonHit('feedseen'); io.disconnect(); break }
+      }
+    }, { threshold: 0.5 })
+    io.observe(card)
+  } catch (e) {}
+  card.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', () => anonHit(a.id === 'empPk' ? 'feedpk' : 'feedclick'))
+  })
+}
+
+function employerCard() {
+  return `<div class="card" id="empCard" style="margin-top:14px">
+  <div style="font-weight:700;margin-bottom:6px">${T('بتوظّف؟ انشر الوظيفة عندنا', 'Hiring? Post your job here')}</div>
+  <p class="tiny muted" style="margin:0 0 10px">${T('إعلان ٣٠ يوم بيوصل لكل اللي بيدوّر على شغل في تخصصك. ابدأ من غير حساب.', 'A 30-day ad that reaches everyone searching your field. Start without an account.')}</p>
+  <a class="btn block" id="empPk" href="#/companies">${T('شوف الباقات والأسعار', 'See packages and prices')}</a>
+  <a class="btn ghost block" id="empWa" style="margin-top:8px" href="https://wa.me/201098656650?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D9%86%D8%B4%D8%B1%20%D9%88%D8%B8%D9%8A%D9%81%D8%A9%20%D8%B9%D9%84%D9%89%20%D8%B4%D8%BA%D9%84%D8%A7%D9%86%D8%A9%20%E2%80%94%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA" target="_blank" rel="noopener">${T('كلّمنا على واتساب ↗', 'Message us on WhatsApp ↗')}</a>
+</div>`
+}
+
 function feedTailHTML(v) {
   return `${state.selected.size ? `<div class="batchbar">
       <span>${state.selected.size} مختارة</span>
@@ -1124,6 +1161,7 @@ function feedTailHTML(v) {
     ${state.loading ? '' : licenseBanner()}
     ${state.loading ? '' : cjSectionHTML(v)}
     ${promoCard()}
+    ${employerCard()}
     <p class="tiny muted" style="text-align:center;margin-top:18px">
       ${T('الوظائف متجمّعة من مصادر مجانية معلنة', 'Jobs collected from public free sources')} (Workable · Remotive · Arbeitnow · Jobicy · Remote OK · Himalayas · We Work Remotely)${T(' وكل وظيفة ليها لينك للمصدر الأصلي. آخر تحديث للقائمة: ', ' — every job links to its original source. Last list update: ')}${state.snapshotAt ? new Date(state.snapshotAt).toLocaleDateString(isEn() ? 'en-GB' : 'ar-EG') : '—'}
     </p>`
@@ -1140,6 +1178,7 @@ function paintFeed(v) {
   chips.innerHTML = feedChipsHTML(v)
   list.innerHTML = state.loading ? skeleton() : `<div class="job-list">${v.shown.map((j) => jobCard(j)).join('')}</div>`
   tail.innerHTML = feedTailHTML(v)
+  wireEmployerCard()
   bindFeed(v)
   const cjEl = $('#cjBox')
   if (cjEl) mountCareerjet(cjEl, cjQuery(v.effQuery), cjLocationFor(state.scope))

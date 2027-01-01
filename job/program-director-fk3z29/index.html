@@ -83,5 +83,20 @@ h2{font-size:17px;margin:22px 0 10px}
 <div class="foot">شغلانة بتجمع وظايف من مصادر عامة معلنة. <a href="/shoghlana/jobs/">كل التخصصات</a> · <a href="/shoghlana/#/companies">للشركات</a></div></div>
 <script src="/shoghlana/assets/license.js" defer></script>
 
+<script>
+(function () {
+  try {
+    var B = 'https://abacus.jasoncameron.dev', NS = 'shoghlana-analytics';
+    var d = new Date();
+    var day = d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2);
+    var hit = function (k) {
+      try { fetch(B + '/hit/' + NS + '/' + k, { mode: 'no-cors', cache: 'no-store' }).catch(function () {}); } catch (e) {}
+    };
+    hit('jobviews-' + day);
+    var apply = document.querySelector('a.cta');
+    if (apply) apply.addEventListener('click', function () { hit('jobapply-' + day); });
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

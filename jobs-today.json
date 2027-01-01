@@ -1,9 +1,28 @@
 {
- "generatedAt": "2027-01-01T04:18:16.094Z",
+ "generatedAt": "2027-01-01T05:29:07.341Z",
  "date": "2027-01-01",
- "todayCount": 0,
+ "todayCount": 2,
  "newSinceLastReport": 0,
- "totalJobs": 3199,
- "byRegion": {},
- "topTitles": []
+ "totalJobs": 3200,
+ "byRegion": {
+  "remote": 2
+ },
+ "fallback": false,
+ "recentCount": 0,
+ "recentDate": "",
+ "recentByRegion": {},
+ "topTitles": [
+  {
+   "title": "Senior Software Engineer (Typescript / Rust)",
+   "company": "Reactive Markets",
+   "region": "remote",
+   "url": "https://www.arbeitnow.co.uk/jobs/companies/reactive-markets/senior-software-engineer-typescript-rust-united-kingdom-79795"
+  },
+  {
+   "title": "Customer Implementation Analyst",
+   "company": "POS+",
+   "region": "remote",
+   "url": "https://weworkremotely.com/remote-jobs/pos-customer-implementation-analyst?utm_source=rss&utm_medium=feed&utm_campaign=remote-customer-support-jobs"
+  }
+ ]
 }

@@ -80,7 +80,7 @@ h2{font-size:17px;margin:22px 0 10px}
 <a class="ghost" href="https://t.me/HakayatKokiOrdersBot?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D9%86%D8%B4%D8%B1%20%D9%88%D8%B8%D9%8A%D9%81%D8%A9%20%D8%B9%D9%84%D9%89%20%D8%B4%D8%BA%D9%84%D8%A7%D9%86%D8%A9%20%E2%80%94%20%D9%88%D8%B5%D9%84%D8%AA%20%D9%84%D8%B5%D9%81%D8%AD%D8%A9%20%D9%88%D8%B8%D9%8A%D9%81%D8%A9%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA" target="_blank" rel="noopener">كلّمنا على تليجرام ↗</a>
 </div>
 <h2>وظايف تانية في كتابة وترجمة</h2><ul class="list"><li><a href="/shoghlana/job/lead-video-editor-1h2isnf/"><span class="t" dir="auto">Lead Video Editor</span><span class="m" dir="auto">Plateful · Morocco</span></a></li><li><a href="/shoghlana/job/full-time-video-editor-remote-overseas-11le16x/"><span class="t" dir="auto">Full-Time Video Editor (Remote, Overseas)</span><span class="m" dir="auto">Awe Inspired · Anywhere in the World</span></a></li><li><a href="/shoghlana/job/english-to-romanian-automotive-linguist-1obg9mp/"><span class="t" dir="auto">English to Romanian Automotive Linguist</span><span class="m" dir="auto">Weloglobal · Romania</span></a></li><li><a href="/shoghlana/job/business-markets-editor-qx2zt/"><span class="t" dir="auto">Business &amp; Markets Editor</span><span class="m" dir="auto">Visioneers · Dubai, United Arab Emirates</span></a></li><li><a href="/shoghlana/job/business-markets-writer-th1k05/"><span class="t" dir="auto">Business &amp; Markets Writer</span><span class="m" dir="auto">Visioneers · Dubai, United Arab Emirates</span></a></li><li><a href="/shoghlana/job/ai-drama-video-editor-2-5k-3k-mo-base-of-ad-spend-uncap-7rhjn8/"><span class="t" dir="auto">AI Drama Video Editor - $2.5K–$3K/mo Base + % of Ad Spend + Uncapped Bonuses (Full-Time, Remote)</span><span class="m" dir="auto">Lunavia · Anywhere in the World</span></a></li></ul>
-<div class="foot">شغلانة بتجمع وظايف من مصادر عامة معلنة. <a href="/shoghlana/jobs/">كل التخصصات</a> · <a href="/shoghlana/#/companies">للشركات</a></div></div>
+<div class="foot">شغلانة بتجمع وظايف من مصادر عامة معلنة. <a href="/shoghlana/jobs/">كل التخصصات</a> · <a href="/shoghlana/#/companies">للشركات</a> · <a href="/shoghlana/how/">طريقة الاستخدام</a></div></div>
 <script src="/shoghlana/assets/license.js" defer></script>
 
 <script>
@@ -90,7 +90,11 @@ h2{font-size:17px;margin:22px 0 10px}
     var d = new Date();
     var day = d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2);
     var hit = function (k) {
-      try { fetch(B + '/hit/' + NS + '/' + k, { mode: 'no-cors', cache: 'no-store' }).catch(function () {}); } catch (e) {}
+      try {
+        var c = new AbortController();
+        setTimeout(function () { try { c.abort(); } catch (e) {} }, 2500);
+        fetch(B + '/hit/' + NS + '/' + k, { mode: 'no-cors', cache: 'no-store', signal: c.signal }).catch(function () {});
+      } catch (e) {}
     };
     hit('jobviews-' + day);
     var apply = document.querySelector('a.cta');

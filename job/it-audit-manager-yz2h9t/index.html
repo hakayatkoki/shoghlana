@@ -80,7 +80,7 @@ h2{font-size:17px;margin:22px 0 10px}
 <a class="ghost" href="https://t.me/HakayatKokiOrdersBot?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D9%86%D8%B4%D8%B1%20%D9%88%D8%B8%D9%8A%D9%81%D8%A9%20%D8%B9%D9%84%D9%89%20%D8%B4%D8%BA%D9%84%D8%A7%D9%86%D8%A9%20%E2%80%94%20%D9%88%D8%B5%D9%84%D8%AA%20%D9%84%D8%B5%D9%81%D8%AD%D8%A9%20%D9%88%D8%B8%D9%8A%D9%81%D8%A9%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA" target="_blank" rel="noopener">كلّمنا على تليجرام ↗</a>
 </div>
 <h2>وظايف تانية في محاسبة ومالية</h2><ul class="list"><li><a href="/shoghlana/job/loan-servicing-specialist-remote-9tku82/"><span class="t" dir="auto">Loan Servicing Specialist - Remote</span><span class="m" dir="auto">Knock · Anywhere in the World</span></a></li><li><a href="/shoghlana/job/group-financial-controller-1jmnvg8/"><span class="t" dir="auto">Group Financial Controller</span><span class="m" dir="auto">Dopay · Cairo, Egypt</span></a></li><li><a href="/shoghlana/job/financial-audit-and-operations-manager-1itwfhh/"><span class="t" dir="auto">Financial Audit and Operations Manager</span><span class="m" dir="auto">mylo · New Cairo City, Egypt</span></a></li><li><a href="/shoghlana/job/general-accountant-cairo-1vdmoes/"><span class="t" dir="auto">General Accountant - Cairo</span><span class="m" dir="auto">Orascom Development Egypt · Cairo, Egypt</span></a></li><li><a href="/shoghlana/job/financial-crime-reviewer-l1-sanctions-kyc-1sx1y0m/"><span class="t" dir="auto">Financial Crime Reviewer (L1) - Sanctions / KYC</span><span class="m" dir="auto">Capitex · Dubai, United Arab Emirates</span></a></li><li><a href="/shoghlana/job/group-treasury-director-d8mi16/"><span class="t" dir="auto">Group Treasury Director</span><span class="m" dir="auto">Abou Ghaly Motors · Cairo, Egypt</span></a></li></ul>
-<div class="foot">شغلانة بتجمع وظايف من مصادر عامة معلنة. <a href="/shoghlana/jobs/">كل التخصصات</a> · <a href="/shoghlana/#/companies">للشركات</a></div></div>
+<div class="foot">شغلانة بتجمع وظايف من مصادر عامة معلنة. <a href="/shoghlana/jobs/">كل التخصصات</a> · <a href="/shoghlana/#/companies">للشركات</a> · <a href="/shoghlana/how/">طريقة الاستخدام</a></div></div>
 <script src="/shoghlana/assets/license.js" defer></script>
 
 <script>
@@ -90,7 +90,11 @@ h2{font-size:17px;margin:22px 0 10px}
     var d = new Date();
     var day = d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2);
     var hit = function (k) {
-      try { fetch(B + '/hit/' + NS + '/' + k, { mode: 'no-cors', cache: 'no-store' }).catch(function () {}); } catch (e) {}
+      try {
+        var c = new AbortController();
+        setTimeout(function () { try { c.abort(); } catch (e) {} }, 2500);
+        fetch(B + '/hit/' + NS + '/' + k, { mode: 'no-cors', cache: 'no-store', signal: c.signal }).catch(function () {});
+      } catch (e) {}
     };
     hit('jobviews-' + day);
     var apply = document.querySelector('a.cta');

@@ -814,7 +814,6 @@ function renderRoute() {
   if (route.name === 'service') return renderServiceOffer()
   if (route.name === 'demo') return route.param === 'board' ? renderDemoBoard() : renderDemo()
   if (route.name === 'about') return renderAbout()
-  if (route.name === 'how') return renderHow()
   if (route.name === 'setup') return renderSetup()
   if (route.name === 'pro') return renderPro()
   location.hash = '#/'
@@ -1120,7 +1119,9 @@ function anonHit(key) {
     const B = 'https://abacus.jasoncameron.dev', NS = 'shoghlana-analytics'
     const d = new Date()
     const day = d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2)
-    fetch(`${B}/hit/${NS}/${key}-${day}`, { mode: 'no-cors', cache: 'no-store' }).catch(() => {})
+    const c = new AbortController()
+    setTimeout(() => { try { c.abort() } catch (e) {} }, 2500)
+    fetch(`${B}/hit/${NS}/${key}-${day}`, { mode: 'no-cors', cache: 'no-store', signal: c.signal }).catch(() => {})
   } catch (e) {}
 }
 
@@ -1146,7 +1147,7 @@ function employerCard() {
   <div style="font-weight:700;margin-bottom:6px">${T('بتوظّف؟ انشر الوظيفة عندنا', 'Hiring? Post your job here')}</div>
   <p class="tiny muted" style="margin:0 0 10px">${T('إعلان ٣٠ يوم بيوصل لكل اللي بيدوّر على شغل في تخصصك. ابدأ من غير حساب.', 'A 30-day ad that reaches everyone searching your field. Start without an account.')}</p>
   <a class="btn block" id="empPk" href="#/companies">${T('شوف الباقات والأسعار', 'See packages and prices')}</a>
-  <a class="btn ghost block" id="empWa" style="margin-top:8px" href="https://t.me/HakayatKokiOrdersBot?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D9%86%D8%B4%D8%B1%20%D9%88%D8%B8%D9%8A%D9%81%D8%A9%20%D8%B9%D9%84%D9%89%20%D8%B4%D8%BA%D9%84%D8%A7%D9%86%D8%A9%20%E2%80%94%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA" target="_blank" rel="noopener">${T('كلّمنا على تليجرام ↗', 'Message us on Telegram ↗')}</a>
+  <a class="btn ghost block" id="empWa" style="margin-top:8px" href="https://t.me/HakayatKokiOrdersBot?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D9%86%D8%B4%D8%B1%20%D9%88%D8%B8%D9%8A%D9%81%D8%A9%20%D8%B9%D9%84%D9%89%20%D8%B4%D8%BA%D9%84%D8%A7%D9%86%D8%A9%20%E2%80%94%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA" target="_blank" rel="noopener">${T('كلّمنا على تليجرام ↗', 'Message us on WhatsApp ↗')}</a>
 </div>`
 }
 
@@ -2521,11 +2522,11 @@ function walletNo() { return orderConfig().vodafone || WALLET }
 function payTo() {
   const cfg = orderConfig()
   if (cfg.vodafone) return `<b dir="ltr">${esc(cfg.vodafone)}</b>`
-  return `<b>${T('الرقم اللي بنبعتهولك على تليجرام', 'the number we send you on Telegram')}</b>`
+  return `<b>${T('الرقم اللي بنبعتهولك على تليجرام', 'the number we send you on WhatsApp')}</b>`
 }
 // لشاشة شراء بسعر ثابت: الرقم لازم يبان عشان الشركة تحوّل وترجع بنفسها
 function payFixed() {
-  return `<a class="btn ghost block" href="https://t.me/HakayatKokiOrdersBot?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B1%D9%82%D9%85%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D9%84%D8%B4%D8%BA%D9%84%D8%A7%D9%86%D8%A9" target="_blank" rel="noopener">${T('اطلب رقم الدفع على تليجرام ↗','Get the payment number on Telegram ↗')}</a>`
+  return `<b dir="ltr">${esc(walletNo())}</b>`
 }
 
 // كل طلب حقيقي لازم يوصل لأكرم، مش يفضل على جهاز الزائر.
@@ -2584,11 +2585,11 @@ async function submitForm(formName, fields, opts = {}) {
   // لو مفيش مستقبِل متحدد، بنروح على تليجرام/إيميل على طول — من غير طلب فاشل في النص.
   const cfg = orderConfig()
   const text = opts.text || formText(opts.title || 'طلب من شغلانة', fields)
-  if (true) {
-    const url = `https://t.me/HakayatKokiOrdersBot?text=${encodeURIComponent(text)}`
+  if (cfg.telegram) {
+    const url = `https://t.me/${cfg.telegram}?text=${encodeURIComponent(text)}`
     // بنرجّع اللينك واللي بينادي هو اللي يفتحه، عشان شاشة التأكيد (ورقم الطلب)
     // تترسم الأول وتفضل في تاريخ المتصفح — تاب فاضي أو صفحة ضايعة أسوأ من مفيش تاب.
-    return { ok: false, route: 'whatsapp', url }
+    return { ok: false, route: 'telegram', url }
   }
   const mail = cfg.email || ownerEmail()
   if (mail) {
@@ -2610,7 +2611,7 @@ function openOrderSheet(preset) {
       <label class="field"><span>الخدمة</span>
         <select id="ordService">${ORDER_SERVICES.map((x) => `<option ${preset === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>
       </label>
-      <a class="btn block" id="ordWa" href="#" target="_blank" rel="noopener">${T('كلّمنا على تليجرام', 'Message us on Telegram')}</a>
+      <a class="btn block" id="ordWa" href="#" target="_blank" rel="noopener">${T('كلّمنا على تليجرام', 'Message us on WhatsApp')}</a>
       <a class="btn ghost block" id="ordMail2" href="#" style="margin-top:8px">${T('أو ابعتهم بالإيميل', 'Or send it by email')}</a>
       <p class="tiny muted" style="margin:12px 0 0">${T('الرسالة بتتفتح جاهزة وفيها الخدمة اللي اخترتها. اكتب اللي محتاجه وابعت.', 'The message opens ready with the service you picked. Add what you need and send.')}</p>
       <p class="tiny muted">${T('الدفع فودافون كاش بعد الاتفاق على السعر، وقبل التسليم.', 'Payment by Vodafone Cash after we agree the price, before delivery.')}</p>
@@ -2621,7 +2622,7 @@ function openOrderSheet(preset) {
   sheet.querySelector('.backdrop').onclick = close
   sheet.querySelector('#ordClose').onclick = close
   const msg = () => `طلب خدمة من شغلانة\nالخدمة: ${sheet.querySelector('#ordService').value}\nالاسم: \nالموبايل: \nالتفاصيل: `
-  const wa = () => `https://t.me/HakayatKokiOrdersBot?text=${encodeURIComponent(msg())}`
+  const wa = () => `https://t.me/${(orderConfig().telegram || 'HakayatKokiOrdersBot')}?text=${encodeURIComponent(msg())}`
   const ml = () => `mailto:${ownerEmail()}?subject=${encodeURIComponent('طلب خدمة — شغلانة')}&body=${encodeURIComponent(msg())}`
   const sync = () => {
     sheet.querySelector('#ordWa').href = wa()
@@ -2681,12 +2682,12 @@ function pkgMoney(p) {
 
 /* ---- الإعلان المجاني الأول: زرار + شروط في سطر ---- */
 function freeAdBlock() {
-  const wa = 'HakayatKokiOrdersBot'
+  const wa = orderConfig().telegram || BUY.telegram
   const msg = 'عايز أول إعلان مجاني على شغلانة\nاسم الشركة: \nالوظيفة: \nعدد الموظفين: '
   return `<section class="card" style="margin:0 0 12px;border:1.5px solid var(--accent)">
     <div style="font-weight:800;font-size:16px;margin-bottom:4px">أول إعلان مجاني</div>
     <p class="small muted" style="margin:0 0 10px">للشركات الصغيرة اللي بتوظّف لأول مرة: بنكتب الإعلان وننزّله ٣٠ يوم — ببلاش.</p>
-    <a class="btn block" href="https://t.me/HakayatKokiOrdersBot?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">اطلب الإعلان المجاني على تليجرام</a>
+    <a class="btn block" href="https://t.me/${wa}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">اطلب الإعلان المجاني على تليجرام</a>
     <p class="tiny muted" style="margin:8px 0 0">الشروط: أقل من ١٠ موظفين · إعلان واحد · أول مرة تنشر معانا.</p>
   </section>`
 }
@@ -2713,7 +2714,7 @@ function renderPricing() {
 /* ---- خدمة «إحنا بننشر وظيفتك» — بيع خدمة، مش مساحة إعلانية ---- */
 function renderServiceOffer() {
   const cfg = orderConfig()
-  const wa = 'HakayatKokiOrdersBot'
+  const wa = cfg.telegram || BUY.telegram
   const tiers = [
     {
       id: '1000', price: '١٠٠٠ ج.م',
@@ -2726,7 +2727,7 @@ function renderServiceOffer() {
       en: ['Everything in the 1,000 package.', 'We screen the applicants and send a shortlist, each with their contact route.', 'Two free edits.', 'We follow up with you for 30 days until you decide.', 'We confirm transfers 9am to 9pm, usually within the hour.'],
     },
   ]
-  const waLink = (t) => `https://t.me/HakayatKokiOrdersBot?text=${encodeURIComponent(`عايز خدمة نشر وظيفة — باقة ${t.id} جنيه`)}`
+  const waLink = (t) => `https://t.me/${wa}?text=${encodeURIComponent(`عايز خدمة نشر وظيفة — باقة ${t.id} جنيه`)}`
   app.innerHTML = `<div class="pagehead"><h1>${T('إحنا بننشر وظيفتك', 'We post the job for you')}</h1>
     <p>${T('مرة واحدة. ٣٠ يوم. من غير اشتراك ومن غير ارتباط شهور.', 'One payment. 30 days. No subscription, no months-long commitment.')}</p></div>
     <div class="offer-grid">
@@ -2734,7 +2735,7 @@ function renderServiceOffer() {
         <div class="offer-price">${esc(t.price)}</div>
         <div class="tiny muted" style="margin-bottom:8px">${T('مرة واحدة · ٣٠ يوم', 'one payment · 30 days')}</div>
         <ul class="offer-list">${(isEn() ? t.en : t.ar).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-        <a class="btn block" href="${waLink(t)}" target="_blank" rel="noopener">${T('اطلب الباقة دي على تليجرام', 'Order this on Telegram')}</a>
+        <a class="btn block" href="${waLink(t)}" target="_blank" rel="noopener">${T('اطلب الباقة دي على تليجرام', 'Order this on WhatsApp')}</a>
       </section>`).join('')}
     </div>
     <section class="card" style="margin-top:12px">
@@ -2745,7 +2746,7 @@ function renderServiceOffer() {
     <section class="card" style="margin-top:12px">
       <div style="font-weight:700;margin-bottom:6px">${T('إزاي بنشتغل', 'How it works')}</div>
       <ol class="offer-steps">
-        <li>${T('تبعتلنا الوظيفة على تليجرام: الشغلانة، المكان، والمتطلبات.', 'Send us the job on Telegram: the role, the place, and the requirements.')}</li>
+        <li>${T('تبعتلنا الوظيفة على تليجرام: الشغلانة، المكان، والمتطلبات.', 'Send us the job on WhatsApp: the role, the place, and the requirements.')}</li>
         <li>${T('نبعتلك الإعلان مكتوب قبل النشر، تعدّله براحتك.', 'We send you the ad written before it goes out; change what you like.')}</li>
         <li>${T('تدفع فودافون كاش على', 'You pay by Vodafone Cash to')} ${payFixed()}.</li>
         <li>${T('بننشر خلال ساعات من تأكيد الدفع — مش فورًا.', 'We publish within hours of the payment being confirmed — not instantly.')}</li>
@@ -2761,11 +2762,11 @@ function renderMyOrder() {
   const all = store.get('postRequests', [])
   const o = all.find((x) => String(x.no || '').toUpperCase() === no)
   const cfg = companyPostCfg()
-  const wa = 'HakayatKokiOrdersBot'
+  const wa = orderConfig().telegram || BUY.telegram
   if (!o) {
     app.innerHTML = `<div class="pagehead"><h1>${T('الطلب مش موجود على الجهاز ده', 'This order is not on this device')}</h1>
-      <p>${T('رقم الطلب', 'Order number')} <b dir="ltr">${esc(no || '—')}</b> ${T('مش محفوظ هنا. الطلبات بتتحفظ على الجهاز اللي اتبعتت منه — لو بعتّها من موبايل تاني، ابعتلنا الرقم على تليجرام وإحنا نلاقيه.', 'is not saved here. Orders are kept on the device that sent them — if you sent it from another phone, message us the number on Telegram and we will find it.')}</p>
-      <a class="btn block" href="https://t.me/HakayatKokiOrdersBot?text=${encodeURIComponent('رقم طلبي: ' + (no || ''))}" target="_blank" rel="noopener">${T('ابعتلنا الرقم على تليجرام', 'Send us the number on Telegram')}</a>
+      <p>${T('رقم الطلب', 'Order number')} <b dir="ltr">${esc(no || '—')}</b> ${T('مش محفوظ هنا. الطلبات بتتحفظ على الجهاز اللي اتبعتت منه — لو بعتّها من موبايل تاني، ابعتلنا الرقم على تليجرام وإحنا نلاقيه.', 'is not saved here. Orders are kept on the device that sent them — if you sent it from another phone, message us the number on WhatsApp and we will find it.')}</p>
+      <a class="btn block" href="https://t.me/${wa}?text=${encodeURIComponent('رقم طلبي: ' + (no || ''))}" target="_blank" rel="noopener">${T('ابعتلنا الرقم على تليجرام', 'Send us the number on WhatsApp')}</a>
       <a class="btn secondary block" href="#/companies">${T('رجوع', 'Back')}</a></div>`
     return
   }
@@ -2776,7 +2777,7 @@ function renderMyOrder() {
     <section class="card">
       <div class="state state--wait">${T('بانتظار التحويل', 'Waiting for the transfer')}</div>
       <p class="small muted" style="margin:6px 0 12px">${T('حوّل', 'Send')} <b>${esc(o.price || '')} ${T('ج.م', 'EGP')}</b> ${T('فودافون كاش على', 'by Vodafone Cash to')} ${payFixed()} ${T('واكتب رقم الطلب في رسالة التحويل. بنأكد التحويلات من ٩ الصبح لـ٩ بالليل — وعادة في خلال ساعة، وبعدها الإعلان ينزل.', 'and put the order number in the transfer message. We confirm transfers 9am to 9pm, usually within the hour, and the ad goes live after that.')}</p>
-      <a class="btn block" href="https://t.me/HakayatKokiOrdersBot?text=${encodeURIComponent('أنا حوّلت طلب رقم ' + (o.no || no) + ' — ' + (o.company || ''))}" target="_blank" rel="noopener">${T('قولنا إنك حوّلت', 'Tell us you sent it')}</a>
+      <a class="btn block" href="https://t.me/${wa}?text=${encodeURIComponent('أنا حوّلت طلب رقم ' + (o.no || no) + ' — ' + (o.company || ''))}" target="_blank" rel="noopener">${T('قولنا إنك حوّلت', 'Tell us you sent it')}</a>
     </section>
     <section class="card">
       <div class="section-title" style="margin-top:0">${T('تفاصيل الطلب', 'Order details')}</div>
@@ -2859,10 +2860,10 @@ function renderPostJob() {
     'المحافظة: ',
     'طريقة التقديم: ',
   ].join('\n')
-  const waHref = () => `https://t.me/HakayatKokiOrdersBot?text=${encodeURIComponent(msg())}`
+  const waHref = () => `https://t.me/${(orderConfig().telegram || 'HakayatKokiOrdersBot')}?text=${encodeURIComponent(msg())}`
   const mailHref = () => `mailto:${ownerEmail()}?subject=${encodeURIComponent('نشر وظيفة على شغلانة')}&body=${encodeURIComponent(msg())}`
   app.innerHTML = `
-    <div class="pagehead"><h1>${T('انشر وظيفة', 'Post a job')}</h1><p>${T('اختار الباقة، وبعدها كلّمنا على تليجرام — بنرد وننزّل الإعلان بعد تأكيد الدفع.', 'Pick a package, then message us on Telegram — we reply and publish once the payment is confirmed.')}</p></div>
+    <div class="pagehead"><h1>${T('انشر وظيفة', 'Post a job')}</h1><p>${T('اختار الباقة، وبعدها كلّمنا على تليجرام — بنرد وننزّل الإعلان بعد تأكيد الدفع.', 'Pick a package, then message us on WhatsApp — we reply and publish once the payment is confirmed.')}</p></div>
     <section class="card">
       <div class="section-title" style="margin-top:0">${T('الباقة', 'Package')}</div>
       <div class="pkg-pick" id="pjPkgs">
@@ -2875,7 +2876,7 @@ function renderPostJob() {
       <p class="tiny muted" style="margin:8px 0 0" id="pjPkgDesc">${esc(pkgLabel(picked, 'desc'))}</p>
     </section>
     <section class="card">
-      <a class="btn block" id="pjWa" href="${waHref()}" target="_blank" rel="noopener">${T('كلّمنا على تليجرام وابعت الإعلان', 'Message us on Telegram with the job')}</a>
+      <a class="btn block" id="pjWa" href="${waHref()}" target="_blank" rel="noopener">${T('كلّمنا على تليجرام وابعت الإعلان', 'Message us on WhatsApp with the job')}</a>
       <a class="btn ghost block" id="pjMail" href="${mailHref()}" style="margin-top:8px">${T('أو ابعتهم بالإيميل', 'Or send it by email')}</a>
       <p class="tiny muted" style="margin:12px 0 0">${T('الرسالة بتتفتح جاهزة فيها الباقة اللي اخترتها. اكتب اسم الشركة والوظيفة وبس — من غير تسجيل ولا حساب.', 'The message opens ready with the package you picked. Add the company and the role — no signup, no account.')}</p>
     </section>
@@ -2913,7 +2914,7 @@ function renderPostingTerms() {
     ['Taken down for a violation', 'If a listing is removed because it breaks these terms, there is no refund.'],
     ['Changes', 'One free edit during the listing period (title, description, salary, or apply link).'],
     ['Responsibility', 'We are responsible for publishing the listing correctly and for keeping it live for the package period. We are not responsible for hiring decisions, for who applies, or for replies to applicants.'],
-    ['Contact', 'Telegram or email on the pricing page — we answer on working days.'],
+    ['Contact', 'WhatsApp or email on the pricing page — we answer on working days.'],
   ] : [
     ['مين ينشر', 'الشركات وأصحاب الأعمال اللي عندهم وظيفة حقيقية في مصر.'],
     ['الموافقة', 'كل إعلان بنراجعه قبل النشر. بنرفض أي إعلان مضلل أو مكرر أو مخالف للقانون، أو بيطلب فلوس من المتقدمين.'],
@@ -2951,35 +2952,6 @@ function renderOrderPage() {
   if (b) b.onclick = () => openOrderSheet()
 }
 
-function renderHow() {
-  const step = (n, title, body) => `
-    <section class="card" style="margin-top:10px">
-      <div style="display:flex;gap:10px;align-items:flex-start">
-        <span style="flex:0 0 28px;height:28px;border-radius:50%;background:#e8eefc;color:#2563eb;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px">${n}</span>
-        <div style="flex:1">
-          <div style="font-weight:800;font-size:15px;margin-bottom:4px">${title}</div>
-          <div class="small muted" style="line-height:1.8">${body}</div>
-        </div>
-      </div>
-    </section>`
-  app.innerHTML = `
-    <div class="pagehead"><h1>إزاي تستخدم شغلانة</h1><p>أربع خطوات، وكلها من الموبايل.</p></div>
-    ${step(1, T('دوّر على وظيفة', 'Find a job'),
-      T('اكتب اسم الوظيفة في خانة البحث، واختار «مصر» أو «الخليج» أو «عن بعد» من «بتدوّر فين؟». تقدر كمان تختار مجالك من «كل المجالات». النتايج بتتحدّث كل يوم الصبح من مصادر عامة، والوظيفة اللي نزلت جديد بيبقى عليها علامة.', 'Type the job in the search box, pick Egypt, the Gulf or Remote, and choose a field if you like. Results refresh every morning from public sources, and new jobs carry a badge.'))}
-    ${step(2, T('احفظ اللي يعجبك', 'Save what you like'),
-      T('دوس على النجمة في أي وظيفة، وهتلاقيها في «محفوظة» في أي وقت — حتى لو قفلت الموقع. المحفوظة على جهازك إنت، مش على سيرفر.', 'Tap the star on any job and it waits for you under Saved — even after you close the site. Saved jobs live on your device, not on a server.'))}
-    ${step(3, T('اعمل سيرتك الذاتية', 'Build your CV'),
-      T('من «السيرة»: اكتب بياناتك مرة واحدة، واختار عربي أو إنجليزي. السيرة بتتولد جاهزة، وتقدر تنزّلها أو تبعتها أو تنسخها. نفس البيانات بتشتغل في اللغتين — مش هتكتبها مرتين.', 'Open CV, fill your details once, and switch between Arabic and English. Your CV is generated ready to download, send or copy — the same details work in both languages.'))}
-    ${step(4, T('قدّم', 'Apply'),
-      T('افتح الوظيفة ودوس «قدّم». لو الشركة ناشرة إيميل، هيظهر لك جاهز مع نص تقديم مكتوب. لو ناشرة لينك، بيفتح لك صفحة الشركة. شغلانة مابتاخدش منك فلوس على التقديم، ومابتاخدش نسبة من راتبك.', 'Open the job and tap Apply. If the company published an email, you get it with a ready cover note; if it published a link, it opens their page. Shoghlana never charges you to apply and takes no cut of your salary.'))}
-    <section class="card" style="margin-top:10px">
-      <div style="font-weight:800;font-size:15px;margin-bottom:6px">${T('التجربة والاشتراك', 'Trial and subscription')}</div>
-      <div class="small muted" style="line-height:1.8">${T('أول ٢٤ ساعة ببلاش وبكل حاجة. بعدها التفعيل بـ٢٩٩ ج.م في السنة، مرة واحدة، وبيعيش على الجهاز ده — مش اشتراك شهري. الدفع فودافون كاش، وبيوصلك كود تفعيل تدخّله في شاشة التفعيل.', 'The first 24 hours are free and complete. After that activation is 299 EGP a year, once, and it stays on this device — not a monthly subscription. You pay by Vodafone Cash and get an activation code to enter on the activation screen.')}</div>
-      <a class="btn block" style="margin-top:12px" href="#/">${T('ابدأ تدوّر', 'Start looking')}</a>
-    </section>
-    <p class="tiny muted" style="text-align:center;margin:14px 0 0">${T('سؤال مش لاقي له إجابة؟', 'A question we did not answer?')} <a href="#/about">${T('عن الموقع', 'About')}</a></p>
-  `
-}
 
 function renderAbout() {
   app.innerHTML = `
@@ -3150,7 +3122,7 @@ function renderDemo() {
     </ol>
     <a class="btn block" href="#/demo/board">${T('شوف البورد التجريبي دلوقتي', 'See the demo board now')} ↗</a>
     <a class="btn secondary block" href="https://hakayatkoki.github.io/shoghlana/#/pricing" target="_blank" rel="noopener" style="margin-top:8px">${T('الباقات والأسعار', 'Packages and prices')} ↗</a>
-    <a class="btn ghost block" href="https://t.me/HakayatKokiOrdersBot?text=${encodeURIComponent('عايز بورد وظايف باسم شركتي')}" target="_blank" rel="noopener" style="margin-top:8px">${T('كلّمنا على تليجرام', 'Talk to us on Telegram')}</a>
+    <a class="btn ghost block" href="https://t.me/${BUY.telegram}?text=${encodeURIComponent('عايز بورد وظايف باسم شركتي')}" target="_blank" rel="noopener" style="margin-top:8px">${T('كلّمنا على تليجرام', 'Talk to us on WhatsApp')}</a>
     <section class="card" style="margin-top:14px">
       <div style="font-weight:800;margin-bottom:6px">${T('ليه ده بيفرق؟', 'Why it matters')}</div>
       <ul class="why">
@@ -3170,11 +3142,11 @@ function renderPro() {
       <h1>${T('فعّل شغلانة وكمّل', 'Activate Shoghlana to continue')}</h1>
       <p class="muted">${T('الـ٢٤ ساعة خلصت. التفعيل بيدوم على الجهاز ده.', 'The 24 hours are over. Activation stays on this device.')}</p>
       <div class="lock-price">${T('٢٩٩ ج.م', '299 EGP')} <span>/ ${T('سنة', 'year')}</span></div>
-      <a class="btn block" href="https://t.me/HakayatKokiOrdersBot?text=${buyText}" target="_blank" rel="noopener">${T('اشتري بفودافون كاش', 'Buy with Vodafone Cash')}</a>
+      <a class="btn block" href="https://t.me/${BUY.telegram}?text=${buyText}" target="_blank" rel="noopener">${T('اشتري بفودافون كاش', 'Buy with Vodafone Cash')}</a>
       <div class="lock-alt">
         <a href="mailto:${ownerEmail()}?subject=${encodeURIComponent('تفعيل شغلانة')}">${T('إيميل', 'Email')}</a>
       </div>
-      <p class="tiny muted">${T('الدفع فودافون كاش على', 'Payment by Vodafone Cash to')} <a class="btn ghost block" href="https://t.me/HakayatKokiOrdersBot?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B1%D9%82%D9%85%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D9%84%D8%B4%D8%BA%D9%84%D8%A7%D9%86%D8%A9" target="_blank" rel="noopener">${T('اطلب رقم الدفع على تليجرام ↗','Get the payment number on Telegram ↗')}</a> — ${T('وبعدها بيوصلك كود التفعيل.', 'you get the activation code right after.')}</p>
+      <p class="tiny muted">${T('الدفع فودافون كاش على', 'Payment by Vodafone Cash to')} <b dir="ltr">${esc(walletNo())}</b> — ${T('وبعدها بيوصلك كود التفعيل.', 'you get the activation code right after.')}</p>
       <div class="lock-code">
         <label class="field"><span>${T('عندك كود؟', 'Have a code?')}</span>
           <input id="licCode" type="text" dir="ltr" placeholder="SHGA-XXXX-XXXX-XXXX-XXXX" autocomplete="off"></label>
@@ -3206,7 +3178,7 @@ function licenseBanner() {
   if (!searchedOnce()) return ''   // الزائر لسه ما شافش قيمة — مانضغطش عليه بعدّاد
   const left = LIC().remaining()
   if (left <= 0) return ''
-  return `<div class="trialbar" id="trialBar"><span>${T('٢٤ ساعة تجربة مجانية — فاضل', '24-hour free trial — left')} <b id="trialLeft">${LIC().fmt(left)}</b></span><a href="https://t.me/HakayatKokiOrdersBot?text=${encodeURIComponent('عايز أفعّل شغلانة')}" target="_blank" rel="noopener">${T('اشتري', 'Buy')}</a></div>`
+  return `<div class="trialbar" id="trialBar"><span>${T('٢٤ ساعة تجربة مجانية — فاضل', '24-hour free trial — left')} <b id="trialLeft">${LIC().fmt(left)}</b></span><a href="https://t.me/${BUY.telegram}?text=${encodeURIComponent('عايز أفعّل شغلانة')}" target="_blank" rel="noopener">${T('اشتري', 'Buy')}</a></div>`
 }
 // Pro = حد فعّل بكود. كل حاجة أساسية شغالة ببلاش من غيره.
 function isPro() {

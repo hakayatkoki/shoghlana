@@ -1,0 +1,13 @@
+build: 05417a7d1535
+mode: daily (changed only)
+jobs: 3200
+new job pages: 44
+removed job pages: 43
+live compared against: https://hakayatkoki.github.io/shoghlana
+
+target repo: hakayatkoki/shoghlana
+branch: main
+path: repository root (unzip over the root; index.html, data/, job/ all live there)
+
+note: this archive cannot delete files. If removed job pages are listed in
+deleted-slugs.txt, those directories need deleting on the branch.

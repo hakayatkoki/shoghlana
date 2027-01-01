@@ -2490,7 +2490,6 @@ function payFixed() {
 }
 
 // كل طلب حقيقي لازم يوصل لأكرم، مش يفضل على جهاز الزائر.
-// Netlify Forms بتشتغل على Netlify بس: على أي استضافة تانية الـPOST بيرجع 404.
 // فلو الـPOST فشل، بنفتح واتساب والطلب مكتوب جوه، ولو مفيش واتساب بنفتح إيميل.
 // نفس البيلد بيشتغل على أي استضافة، والزائر بيعرف بالظبط إيه اللي حصل.
 function formText(title, fields) {
@@ -2538,30 +2537,10 @@ async function flushOutbox() {
   return sent
 }
 
-// مستقبِل الفورمات: GitHub Pages بيرفض أي POST (405)، فالفورم لازم يتبعت
-// للمستقبِل اللي بيقبل — وده netlify دلوقتي. الرد مش مقروء (CORS)، فالطلب
-// بيتحسب «اتبعته» مش «وصل»، والشاشة بتقول كده بصراحة وبتدّي رقم الطلب.
-function formSink() {
-  const u = (window.SHOGHLANA_CFG && window.SHOGHLANA_CFG.formSink) || ''
-  return typeof u === 'string' ? u.trim() : ''
-}
-async function postToSink(formName, fields) {
-  const url = formSink()
-  if (!url) return { configured: false, sent: false }
-  try {
-    const body = new URLSearchParams({ 'form-name': formName, ...fields }).toString()
-    await fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body })
-    return { configured: true, sent: true }
-  } catch (e) { return { configured: true, sent: false } }
-}
-
 async function submitForm(formName, fields, opts = {}) {
   // 1) الـendpoint الحقيقي الأول (لو متحدد)
   const ep = await postOrder({ form: formName, ...fields, no: opts.no || '' })
   if (ep.ok) return { ok: true, route: 'endpoint' }
-  // 2) المستقبِل (netlify) — بيقبل من أي أصل
-  const sink = await postToSink(formName, fields)
-  if (sink.sent) return { ok: true, route: 'sink' }
   // الاستضافة الستاتيك بترفض أي POST (405)، فمفيش فايدة من محاولة إرسال لنفس الأصل.
   // لو مفيش مستقبِل متحدد، بنروح على واتساب/إيميل على طول — من غير طلب فاشل في النص.
   const cfg = orderConfig()
@@ -2579,8 +2558,6 @@ async function submitForm(formName, fields, opts = {}) {
   }
   return { ok: false, route: 'none' }
 }
-// توافق قديم: أي كود لسه بينادي الاسم القديم
-const sendToNetlify = async (formName, fields) => (await submitForm(formName, fields)).ok
 function openOrderSheet(preset) {
   // نفس قاعدة صفحة نشر الوظيفة: مفيش فورم بيبعت لسيرفر (الاستضافة بترفض POST).
   // الطلب = رسالة واتساب جاهزة، أو إيميل، أو نسخ — كلهم بيفتحوا على طول.

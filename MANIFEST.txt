@@ -1,11 +1,11 @@
-build: 8a0fc9061b6c
+build: ba1f385dbe7a
 mode: daily (changed only)
 jobs: 3200
-new job pages: 3200
-job pages re-shipped for new cards: 300
-changed static files: 1161 (cards/10x-backend-software-engineer-saudi-national-16hyqso.jpg, cards/1275-nlp-generative-ai-engineer-english-and-french-1v2cvdf.jpg, cards/1277-frontend-developer-data-visualisation-english-and--smhdc0.jpg, cards/1279-technical-project-manager-technical-lead-1pjmgot.jpg, cards/2027-2028-fulltime-faculty-of-mathematics-s04jfn.jpg, cards/6k-monthly-customer-service-agent-poyhjb.jpg, cards/a-c-technician-18f6sdj.jpg, cards/academy-coordinator-vs6mw0.jpg)
-removed job pages: 0
-live compared against: unreachable — full tree sent
+new job pages: 111
+job pages re-shipped for new cards: 0
+changed static files: 20 (jobs/finance/index.html, assets/app.js, jobs/ops/index.html, jobs/writing/index.html, index.html, jobs-today.json, how/index.html, demo/index.html)
+removed job pages: 110
+live compared against: https://hakayatkoki.github.io/shoghlana
 
 target repo: hakayatkoki/shoghlana
 branch: main

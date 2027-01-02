@@ -1,11 +1,11 @@
 {
- "generatedAt": "2027-01-01T12:23:02.735Z",
- "date": "2027-01-01",
- "todayCount": 2,
+ "generatedAt": "2027-01-02T07:45:20.626Z",
+ "date": "2027-01-02",
+ "todayCount": 4,
  "newSinceLastReport": 0,
- "totalJobs": 3199,
+ "totalJobs": 3200,
  "byRegion": {
-  "remote": 2
+  "remote": 4
  },
  "fallback": false,
  "recentCount": 0,
@@ -13,16 +13,28 @@
  "recentByRegion": {},
  "topTitles": [
   {
-   "title": "Senior Software Engineer (Typescript / Rust)",
-   "company": "Reactive Markets",
+   "title": "Senior Clinical Research Associate",
+   "company": "Precisionmedicinegroup",
    "region": "remote",
-   "url": "https://www.arbeitnow.co.uk/jobs/companies/reactive-markets/senior-software-engineer-typescript-rust-united-kingdom-79795"
+   "url": "https://www.arbeitnow.com/jobs/companies/precisionmedicinegroup/remote-senior-clinical-research-associate-193802"
   },
   {
-   "title": "Customer Implementation Analyst",
-   "company": "POS+",
+   "title": "E-commerce & Operations Specialist (Shopify & AI)",
+   "company": "Dr. Dobias Healing Solutions Inc.",
    "region": "remote",
-   "url": "https://weworkremotely.com/remote-jobs/pos-customer-implementation-analyst?utm_source=rss&utm_medium=feed&utm_campaign=remote-customer-support-jobs"
+   "url": "https://weworkremotely.com/remote-jobs/dr-dobias-healing-solutions-inc-e-commerce-operations-specialist-shopify-ai?utm_source=rss&utm_medium=feed&utm_campaign=remote-management-and-finance-jobs"
+  },
+  {
+   "title": "Sr. Security Operations Manager",
+   "company": "Carrot",
+   "region": "remote",
+   "url": "https://jobicy.com/jobs/174452-sr-security-operations-manager-2"
+  },
+  {
+   "title": "Product Design Lead",
+   "company": "Carrot",
+   "region": "remote",
+   "url": "https://jobicy.com/jobs/174448-product-design-lead-2"
   }
  ]
 }

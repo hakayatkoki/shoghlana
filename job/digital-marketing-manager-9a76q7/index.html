@@ -38,6 +38,7 @@ h1{font-size:24px;unicode-bidi:plaintext;line-height:1.35;margin:10px 0 4px;lett
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 0 14px}
 .cta{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:12px;margin:0 0 10px}
 .ghost{display:block;text-align:center;border:1px solid var(--line);background:var(--surface);text-decoration:none;font-weight:600;padding:12px;border-radius:12px;margin:0 0 14px;color:var(--ink2)}
+button.ghost{width:100%;font:inherit;font-weight:600;cursor:pointer;-webkit-appearance:none;appearance:none}
 h2{font-size:17px;margin:22px 0 10px}
 .desc p{margin:0 0 12px;color:var(--ink2)}
 .meta{font-size:12.5px;color:var(--muted)}
@@ -66,12 +67,15 @@ h2{font-size:17px;margin:22px 0 10px}
 <p class="co" dir="auto">Pavago · Qatar</p>
 <div class="badges">
   <span class="badge g">عن بعد</span>
+  
   <span class="badge">تسويق</span>
   <span class="badge">١٩ نوفمبر ٢٠٢٦</span>
 </div>
 <a class="cta" href="https://jobs.workable.com/view/2S5oTFHdspvNYxVzBGnVVc/remote-digital-marketing-manager-in-qatar-at-pavago" target="_blank" rel="nofollow noopener noreferrer">افتح التقديم على موقع الشركة ↗</a>
 <a class="ghost" href="/shoghlana/#/job/workable%3A0f170914-d810-44fb-873d-b9df858d42e9">افتحها جوه شغلانة (سيرة ذاتية + رسالة جاهزة)</a>
-<div class="card"><h2 style="margin-top:0">تفاصيل الوظيفة</h2><div class="desc ltr" dir="ltr" lang="en"><p>Job Title: Digital Marketing Manager (B2B) <br> Position Type: Full-Time, Remote<br> Working Hours: U.S. Eastern Time (EST)<br> About the Role <br> Our client is seeking a results-driven Digital Marketing Manager (B2B) to lead and scale the company’s marketing strategy across paid, organic, outbound, and brand channels.<br> This role combines strategic leadership with hands-on execution and is ideal for a growth-minded marketer who thrives in fast-paced environments, understands modern B2B marketing trends, and can drive measurable pipeline and revenue impact.<br> The Digital Marketing Manager will own the full marketing funnel — from demand generation and lead nurturing to brand positioning and performance…</p></div></div>
+<button class="ghost" type="button" id="sharePage" data-url="https://hakayatkoki.github.io/shoghlana/job/digital-marketing-manager-9a76q7/" data-title="Digital Marketing Manager">شارك الوظيفة</button>
+<div class="card"><h2 style="margin-top:0">نظرة سريعة</h2><p>وظيفة <bdi><b>Digital Marketing Manager</b></bdi> في <bdi><b>Pavago</b></bdi> — <bdi>Qatar.</bdi></p><p>الشغل عن بعد. التخصص: تسويق. المستوى: قيادي. الراتب مش معلن في الإعلان. الإعلان نزل ١٩ نوفمبر ٢٠٢٦.</p><p>اقرأ الوصف كامل تحت، ولو المؤهلات عندك قريبة من المطلوب قدّم من لينك الشركة قبل ما الإعلان يتقفل.</p></div>
+<div class="card"><h2 style="margin-top:0">الوصف زي ما نزل من المصدر</h2><div class="desc ltr" dir="ltr" lang="en"><p>Job Title: Digital Marketing Manager (B2B) <br> Position Type: Full-Time, Remote<br> Working Hours: U.S. Eastern Time (EST)<br> About the Role <br> Our client is seeking a results-driven Digital Marketing Manager (B2B) to lead and scale the company’s marketing strategy across paid, organic, outbound, and brand channels.<br> This role combines strategic leadership with hands-on execution and is ideal for a growth-minded marketer who thrives in fast-paced environments, understands modern B2B marketing trends, and can drive measurable pipeline and revenue impact.<br> The Digital Marketing Manager will own the full marketing funnel — from demand generation and lead nurturing to brand positioning and performance…</p></div></div>
 <p class="meta">المصدر: Workable · نُشرت ١٩ نوفمبر ٢٠٢٦</p>
 <div class="card" style="margin-top:14px">
 <h2 style="margin-top:0">بتوظّف؟ انشر الوظيفة عندنا</h2>
@@ -99,6 +103,31 @@ h2{font-size:17px;margin:22px 0 10px}
     hit('jobviews-' + day);
     var apply = document.querySelector('a.cta');
     if (apply) apply.addEventListener('click', function () { hit('jobapply-' + day); });
+    var sb = document.getElementById('sharePage');
+    if (sb) sb.addEventListener('click', function () {
+      var url = sb.getAttribute('data-url'), title = sb.getAttribute('data-title');
+      if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); return; }
+      var done = function () {
+        sb.textContent = 'اتنسخ اللينك ✓';
+        setTimeout(function () { sb.textContent = 'شارك الوظيفة'; }, 1800);
+      };
+      var oldCopy = function () {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = url; ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, 99999);
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) { done(); return true; }
+        } catch (e) {}
+        return false;
+      };
+      if (oldCopy()) { done(); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done, function () { window.prompt('انسخ اللينك', url); });
+      } else window.prompt('انسخ اللينك', url);
+    });
   } catch (e) {}
 })();
 </script>

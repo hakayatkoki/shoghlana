@@ -706,6 +706,13 @@ function withinWindow(j) {
   if (state.dateWindow === 'all') return true
   return age <= 30 * 86400000
 }
+// الإعلان المميز/العاجل (باقة مدفوعة) بيظهر أول النتايج — ده اللي الباقة بتوعده.
+function featRank(j) {
+  if (!j || !j.paid) return 0
+  if (j.package === 'urgent') return 2
+  if (j.package === 'featured') return 1
+  return 0
+}
 function scoredJobs(overrides) {
   const order = { eg: 0, gulf: 1, mena: 2, uk: 3, eu: 4, us: 5, ca: 6, au: 7, asia: 8, remote: 9, global: 10 }
   const rank = (j) => order[j.region] ?? 10
@@ -714,7 +721,7 @@ function scoredJobs(overrides) {
     .filter(withinWindow)
     .map((j) => ({ j, s: jobScore(j, f) }))
     .filter((x) => x.s > 0)
-    .sort((a, b) => b.s - a.s || rank(a.j) - rank(b.j) || new Date(b.j.publishedAt || 0) - new Date(a.j.publishedAt || 0))
+    .sort((a, b) => featRank(b.j) - featRank(a.j) || b.s - a.s || rank(a.j) - rank(b.j) || new Date(b.j.publishedAt || 0) - new Date(a.j.publishedAt || 0))
 }
 
 function filtered(overrides) {
@@ -1481,7 +1488,7 @@ function jobCard(job, hideWhen) {
   const ago = hideWhen ? '' : whenFact(job)
   const facts = []
   // إعلان مدفوع: الشارة لازم تبان قبل أي حاجة، عشان الباحث يعرف إن ده إعلان من شركة دافعة.
-  if (job.paid) facts.push(`<span class="jc-fact jc-fact--paid">${T('إعلان مدفوع', 'Paid listing')}</span>`)
+  if (job.paid) facts.push(`<span class="jc-fact jc-fact--paid">${T(featRank(job) === 2 ? 'عاجل' : featRank(job) === 1 ? 'مميز' : 'إعلان مدفوع', featRank(job) === 2 ? 'Urgent' : featRank(job) === 1 ? 'Featured' : 'Paid listing')}</span>`)
   if (job.location) facts.push(`<span class="jc-fact">${ICO.pin}${esc(shortLoc(job.location))}</span>`)
   if (mode) facts.push(`<span class="jc-fact">${ICO.desk}${esc(mode)}</span>`)
   if (level) facts.push(`<span class="jc-fact">${ICO.level}${esc(level)}</span>`)
@@ -1553,7 +1560,7 @@ function renderJob() {
         </div>
       </div>
       <div class="jc-facts">
-        ${job.paid ? `<span class="jc-fact jc-fact--paid">${T('إعلان مدفوع', 'Paid listing')}</span>` : ''}
+        ${job.paid ? `<span class="jc-fact jc-fact--paid">${T(featRank(job) === 2 ? 'عاجل' : featRank(job) === 1 ? 'مميز' : 'إعلان مدفوع', featRank(job) === 2 ? 'Urgent' : featRank(job) === 1 ? 'Featured' : 'Paid listing')}</span>` : ''}
         <span class="jc-fact">${ICO.pin}${esc(shortLoc(job.location || 'عن بعد'))}</span>
         ${workModeOf(job) ? `<span class="jc-fact">${ICO.desk}${esc(workModeOf(job))}</span>` : ''}
         ${job.category !== 'other' ? `<span class="jc-fact">${ICO.tag}${esc(CATEGORIES.find((c) => c.id === job.category)?.label || '')}</span>` : ''}

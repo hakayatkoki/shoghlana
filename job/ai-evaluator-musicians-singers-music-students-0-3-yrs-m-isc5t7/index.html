@@ -38,6 +38,7 @@ h1{font-size:24px;unicode-bidi:plaintext;line-height:1.35;margin:10px 0 4px;lett
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 0 14px}
 .cta{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:12px;margin:0 0 10px}
 .ghost{display:block;text-align:center;border:1px solid var(--line);background:var(--surface);text-decoration:none;font-weight:600;padding:12px;border-radius:12px;margin:0 0 14px;color:var(--ink2)}
+button.ghost{width:100%;font:inherit;font-weight:600;cursor:pointer;-webkit-appearance:none;appearance:none}
 h2{font-size:17px;margin:22px 0 10px}
 .desc p{margin:0 0 12px;color:var(--ink2)}
 .meta{font-size:12.5px;color:var(--muted)}
@@ -66,12 +67,15 @@ h2{font-size:17px;margin:22px 0 10px}
 <p class="co" dir="auto">Volga Partners · Jordan</p>
 <div class="badges">
   <span class="badge g">عن بعد</span>
+  
   <span class="badge">أخرى</span>
   <span class="badge">٢٢ ديسمبر ٢٠٢٦</span>
 </div>
 <a class="cta" href="https://jobs.workable.com/view/mCHsjtMSxMwKMYLWwSbVDC/remote-ai-evaluator---musicians%2C-singers-%26-music-students-(0-3-yrs)-%7C-middle-east-in-jordan-at-volga-partners" target="_blank" rel="nofollow noopener noreferrer">افتح التقديم على موقع الشركة ↗</a>
 <a class="ghost" href="/shoghlana/#/job/workable%3Aa7171880-a000-4f95-a625-ac5ddc5811ea">افتحها جوه شغلانة (سيرة ذاتية + رسالة جاهزة)</a>
-<div class="card"><h2 style="margin-top:0">تفاصيل الوظيفة</h2><div class="desc ltr" dir="ltr" lang="en"><p>About Volga Partners <br> Volga Partners is a global technology services company supporting artificial intelligence (AI) and machine learning initiatives. We connect talented individuals from diverse professional and educational backgrounds with opportunities to contribute to the development, evaluation, and improvement of AI technologies.<br> <br> About the Opportunity <br> Are you passionate about music? Do you enjoy singing, playing an instrument, creating music, or exploring different musical genres? Are you interested in discovering how artificial intelligence creates music?<br> Volga Partners is actively recruiting individuals with practical musical knowledge and experience for an upcoming AI Music…</p></div></div>
+<button class="ghost" type="button" id="sharePage" data-url="https://hakayatkoki.github.io/shoghlana/job/ai-evaluator-musicians-singers-music-students-0-3-yrs-m-isc5t7/" data-title="AI Evaluator - Musicians, Singers &amp; Music Students (0-3 Yrs) | Middle East">شارك الوظيفة</button>
+<div class="card"><h2 style="margin-top:0">نظرة سريعة</h2><p>وظيفة <bdi><b>AI Evaluator - Musicians, Singers &amp; Music Students (0-3 Yrs) | Middle East</b></bdi> في <bdi><b>Volga Partners</b></bdi> — <bdi>Jordan.</bdi></p><p>الشغل عن بعد. التخصص: أخرى. الراتب مش معلن في الإعلان. الإعلان نزل ٢٢ ديسمبر ٢٠٢٦.</p><p>اقرأ الوصف كامل تحت، ولو المؤهلات عندك قريبة من المطلوب قدّم من لينك الشركة قبل ما الإعلان يتقفل.</p></div>
+<div class="card"><h2 style="margin-top:0">الوصف زي ما نزل من المصدر</h2><div class="desc ltr" dir="ltr" lang="en"><p>About Volga Partners <br> Volga Partners is a global technology services company supporting artificial intelligence (AI) and machine learning initiatives. We connect talented individuals from diverse professional and educational backgrounds with opportunities to contribute to the development, evaluation, and improvement of AI technologies.<br> <br> About the Opportunity <br> Are you passionate about music? Do you enjoy singing, playing an instrument, creating music, or exploring different musical genres? Are you interested in discovering how artificial intelligence creates music?<br> Volga Partners is actively recruiting individuals with practical musical knowledge and experience for an upcoming AI Music…</p></div></div>
 <p class="meta">المصدر: Workable · نُشرت ٢٢ ديسمبر ٢٠٢٦</p>
 <div class="card" style="margin-top:14px">
 <h2 style="margin-top:0">بتوظّف؟ انشر الوظيفة عندنا</h2>
@@ -99,6 +103,31 @@ h2{font-size:17px;margin:22px 0 10px}
     hit('jobviews-' + day);
     var apply = document.querySelector('a.cta');
     if (apply) apply.addEventListener('click', function () { hit('jobapply-' + day); });
+    var sb = document.getElementById('sharePage');
+    if (sb) sb.addEventListener('click', function () {
+      var url = sb.getAttribute('data-url'), title = sb.getAttribute('data-title');
+      if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); return; }
+      var done = function () {
+        sb.textContent = 'اتنسخ اللينك ✓';
+        setTimeout(function () { sb.textContent = 'شارك الوظيفة'; }, 1800);
+      };
+      var oldCopy = function () {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = url; ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, 99999);
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) { done(); return true; }
+        } catch (e) {}
+        return false;
+      };
+      if (oldCopy()) { done(); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done, function () { window.prompt('انسخ اللينك', url); });
+      } else window.prompt('انسخ اللينك', url);
+    });
   } catch (e) {}
 })();
 </script>

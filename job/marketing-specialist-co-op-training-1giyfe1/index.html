@@ -12,8 +12,8 @@
 <meta property="og:title" content="Marketing Specialist (Co-op Training) — Segadty | شغلانة">
 <meta property="og:description" content="Co-op Training Opportunity: Marketing Specialist (Social Media &amp; Content Creation) — Segadty 📍 Riyadh | Co-op Training | On-site At Segadty, one of Sau">
 <meta property="og:url" content="https://hakayatkoki.github.io/shoghlana/job/marketing-specialist-co-op-training-1giyfe1/">
-<meta property="og:image" content="https://hakayatkoki.github.io/shoghlana/cards/marketing-specialist-co-op-training-1giyfe1.jpg">
-<meta name="twitter:image" content="https://hakayatkoki.github.io/shoghlana/cards/marketing-specialist-co-op-training-1giyfe1.jpg">
+<meta property="og:image" content="https://hakayatkoki.github.io/shoghlana/assets/og.png">
+<meta name="twitter:image" content="https://hakayatkoki.github.io/shoghlana/assets/og.png">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f7f9">
@@ -38,6 +38,7 @@ h1{font-size:24px;unicode-bidi:plaintext;line-height:1.35;margin:10px 0 4px;lett
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 0 14px}
 .cta{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:12px;margin:0 0 10px}
 .ghost{display:block;text-align:center;border:1px solid var(--line);background:var(--surface);text-decoration:none;font-weight:600;padding:12px;border-radius:12px;margin:0 0 14px;color:var(--ink2)}
+button.ghost{width:100%;font:inherit;font-weight:600;cursor:pointer;-webkit-appearance:none;appearance:none}
 h2{font-size:17px;margin:22px 0 10px}
 .desc p{margin:0 0 12px;color:var(--ink2)}
 .meta{font-size:12.5px;color:var(--muted)}
@@ -66,12 +67,15 @@ h2{font-size:17px;margin:22px 0 10px}
 <p class="co" dir="auto">Segadty · Riyadh, Saudi Arabia</p>
 <div class="badges">
   
+  
   <span class="badge">تسويق</span>
   <span class="badge">٢٥ يوليو ٢٠٢٦</span>
 </div>
 <a class="cta" href="https://apply.workable.com/j/635A70F2B8" target="_blank" rel="nofollow noopener noreferrer">افتح التقديم على موقع الشركة ↗</a>
 <a class="ghost" href="/shoghlana/#/job/workable%3Awk-segadty-635A70F2B8">افتحها جوه شغلانة (سيرة ذاتية + رسالة جاهزة)</a>
-<div class="card"><h2 style="margin-top:0">تفاصيل الوظيفة</h2><div class="desc ltr" dir="ltr" lang="en"><p>Co-op Training Opportunity: Marketing Specialist (Social Media &amp; Content Creation) — Segadty <br> 📍 Riyadh | Co-op Training | On-site<br> At Segadty, one of Saudi Arabia's leading brands in carpets, rugs, and outdoor/camping mats, we are looking for a Marketing Co-op Trainee who is passionate about content creation and social media management to join our team and gain hands-on experience in a professional work environment.<br> Key Responsibilities <br> • Assist in managing the brand's social media accounts and support the planning and execution of the content calendar.<br>• Support the planning, execution, and follow-up of influencer campaigns on Snapchat and TikTok.<br>• Contribute to creating engaging…</p></div></div>
+<button class="ghost" type="button" id="sharePage" data-url="https://hakayatkoki.github.io/shoghlana/job/marketing-specialist-co-op-training-1giyfe1/" data-title="Marketing Specialist (Co-op Training)">شارك الوظيفة</button>
+<div class="card"><h2 style="margin-top:0">نظرة سريعة</h2><p>وظيفة <bdi><b>Marketing Specialist (Co-op Training)</b></bdi> في <bdi><b>Segadty</b></bdi> — <bdi>Riyadh, Saudi Arabia.</bdi></p><p>التخصص: تسويق. الراتب مش معلن في الإعلان. الإعلان نزل ٢٥ يوليو ٢٠٢٦.</p><p>اقرأ الوصف كامل تحت، ولو المؤهلات عندك قريبة من المطلوب قدّم من لينك الشركة قبل ما الإعلان يتقفل.</p></div>
+<div class="card"><h2 style="margin-top:0">الوصف زي ما نزل من المصدر</h2><div class="desc ltr" dir="ltr" lang="en"><p>Co-op Training Opportunity: Marketing Specialist (Social Media &amp; Content Creation) — Segadty <br> 📍 Riyadh | Co-op Training | On-site<br> At Segadty, one of Saudi Arabia's leading brands in carpets, rugs, and outdoor/camping mats, we are looking for a Marketing Co-op Trainee who is passionate about content creation and social media management to join our team and gain hands-on experience in a professional work environment.<br> Key Responsibilities <br> • Assist in managing the brand's social media accounts and support the planning and execution of the content calendar.<br>• Support the planning, execution, and follow-up of influencer campaigns on Snapchat and TikTok.<br>• Contribute to creating engaging…</p></div></div>
 <p class="meta">المصدر: Workable · نُشرت ٢٥ يوليو ٢٠٢٦</p>
 <div class="card" style="margin-top:14px">
 <h2 style="margin-top:0">بتوظّف؟ انشر الوظيفة عندنا</h2>
@@ -99,6 +103,31 @@ h2{font-size:17px;margin:22px 0 10px}
     hit('jobviews-' + day);
     var apply = document.querySelector('a.cta');
     if (apply) apply.addEventListener('click', function () { hit('jobapply-' + day); });
+    var sb = document.getElementById('sharePage');
+    if (sb) sb.addEventListener('click', function () {
+      var url = sb.getAttribute('data-url'), title = sb.getAttribute('data-title');
+      if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); return; }
+      var done = function () {
+        sb.textContent = 'اتنسخ اللينك ✓';
+        setTimeout(function () { sb.textContent = 'شارك الوظيفة'; }, 1800);
+      };
+      var oldCopy = function () {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = url; ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, 99999);
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) { done(); return true; }
+        } catch (e) {}
+        return false;
+      };
+      if (oldCopy()) { done(); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done, function () { window.prompt('انسخ اللينك', url); });
+      } else window.prompt('انسخ اللينك', url);
+    });
   } catch (e) {}
 })();
 </script>

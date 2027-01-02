@@ -38,6 +38,7 @@ h1{font-size:24px;unicode-bidi:plaintext;line-height:1.35;margin:10px 0 4px;lett
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 0 14px}
 .cta{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:12px;margin:0 0 10px}
 .ghost{display:block;text-align:center;border:1px solid var(--line);background:var(--surface);text-decoration:none;font-weight:600;padding:12px;border-radius:12px;margin:0 0 14px;color:var(--ink2)}
+button.ghost{width:100%;font:inherit;font-weight:600;cursor:pointer;-webkit-appearance:none;appearance:none}
 h2{font-size:17px;margin:22px 0 10px}
 .desc p{margin:0 0 12px;color:var(--ink2)}
 .meta{font-size:12.5px;color:var(--muted)}
@@ -66,12 +67,15 @@ h2{font-size:17px;margin:22px 0 10px}
 <p class="co" dir="auto">Moyasar Financial Company · Sitra, Bahrain</p>
 <div class="badges">
   
+  
   <span class="badge">محاسبة ومالية</span>
   <span class="badge">٢ ديسمبر ٢٠٢٦</span>
 </div>
 <a class="cta" href="https://jobs.workable.com/view/vG83MqwQyxsKETbMSQAViF/senior-accounting-specialist---bahrain-in-sitra-at-moyasar-financial-company" target="_blank" rel="nofollow noopener noreferrer">افتح التقديم على موقع الشركة ↗</a>
 <a class="ghost" href="/shoghlana/#/job/workable%3Af0731d8b-d6c4-4272-ba48-f21717e2ff45">افتحها جوه شغلانة (سيرة ذاتية + رسالة جاهزة)</a>
-<div class="card"><h2 style="margin-top:0">تفاصيل الوظيفة</h2><div class="desc ltr" dir="ltr" lang="en"><p>About the Role <br> As part of Moyasar's expansion in Bahrain, we are looking for a Senior Accounting Specialist to establish and manage the local accounting and finance function.<br> The successful candidate will work closely with the CFO, based in Riyadh, to establish financial processes, policies, systems, and internal controls while ensuring compliance with Bahrain's financial and regulatory requirements.<br> We are looking for a hands-on professional with strong accounting and finance operations experience who can work independently, take ownership, and support the company's growth in Bahrain.<br> <br> Key Responsibilities <br> • Work closely with the CFO to establish and develop the local finance…</p></div></div>
+<button class="ghost" type="button" id="sharePage" data-url="https://hakayatkoki.github.io/shoghlana/job/senior-accounting-specialist-bahrain-18pc0zy/" data-title="Senior Accounting Specialist - Bahrain">شارك الوظيفة</button>
+<div class="card"><h2 style="margin-top:0">نظرة سريعة</h2><p>وظيفة <bdi><b>Senior Accounting Specialist - Bahrain</b></bdi> في <bdi><b>Moyasar Financial Company</b></bdi> — <bdi>Sitra, Bahrain.</bdi></p><p>التخصص: محاسبة ومالية. المستوى: خبرة (Senior). الراتب مش معلن في الإعلان. الإعلان نزل ٢ ديسمبر ٢٠٢٦.</p><p>اقرأ الوصف كامل تحت، ولو المؤهلات عندك قريبة من المطلوب قدّم من لينك الشركة قبل ما الإعلان يتقفل.</p></div>
+<div class="card"><h2 style="margin-top:0">الوصف زي ما نزل من المصدر</h2><div class="desc ltr" dir="ltr" lang="en"><p>About the Role <br> As part of Moyasar's expansion in Bahrain, we are looking for a Senior Accounting Specialist to establish and manage the local accounting and finance function.<br> The successful candidate will work closely with the CFO, based in Riyadh, to establish financial processes, policies, systems, and internal controls while ensuring compliance with Bahrain's financial and regulatory requirements.<br> We are looking for a hands-on professional with strong accounting and finance operations experience who can work independently, take ownership, and support the company's growth in Bahrain.<br> <br> Key Responsibilities <br> • Work closely with the CFO to establish and develop the local finance…</p></div></div>
 <p class="meta">المصدر: Workable · نُشرت ٢ ديسمبر ٢٠٢٦</p>
 <div class="card" style="margin-top:14px">
 <h2 style="margin-top:0">بتوظّف؟ انشر الوظيفة عندنا</h2>
@@ -99,6 +103,31 @@ h2{font-size:17px;margin:22px 0 10px}
     hit('jobviews-' + day);
     var apply = document.querySelector('a.cta');
     if (apply) apply.addEventListener('click', function () { hit('jobapply-' + day); });
+    var sb = document.getElementById('sharePage');
+    if (sb) sb.addEventListener('click', function () {
+      var url = sb.getAttribute('data-url'), title = sb.getAttribute('data-title');
+      if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); return; }
+      var done = function () {
+        sb.textContent = 'اتنسخ اللينك ✓';
+        setTimeout(function () { sb.textContent = 'شارك الوظيفة'; }, 1800);
+      };
+      var oldCopy = function () {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = url; ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, 99999);
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) { done(); return true; }
+        } catch (e) {}
+        return false;
+      };
+      if (oldCopy()) { done(); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done, function () { window.prompt('انسخ اللينك', url); });
+      } else window.prompt('انسخ اللينك', url);
+    });
   } catch (e) {}
 })();
 </script>

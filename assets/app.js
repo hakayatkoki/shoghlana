@@ -2514,11 +2514,11 @@ function orderConfig() {
   return (window.SHOGHLANA_CFG && window.SHOGHLANA_CFG.order) || { vodafone: '', telegram: 'HakayatKokiOrdersBot', email: '' }
 }
 
-// بريد أكرم مش سلسلة في الكود ولا في config.json — بيترسم في الماركب كـ mailto بس،
-// والكود بيقراه من الصفحة. كده القناة شغالة والملفات اللي بتتقرا بالآلة نضيفة.
-function ownerEmail() {
-  const a = document.getElementById('ownerMail')
-  return a ? String(a.getAttribute('href') || '').replace(/^mailto:/, '') : ''
+// التواصل كله على تليجرام — مفيش إيميل شخصي في أي صفحة ولا في سورسها.
+function ownerEmail() { return '' }
+function contactTg(text) {
+  const bot = (orderConfig().telegram || 'HakayatKokiOrdersBot')
+  return `https://t.me/${bot}${text ? '?text=' + encodeURIComponent(text) : ''}`
 }
 
 // رقم المحفظة: **مكان واحد في الكود** — مش في config.json (بيتقرا بالآلة وبيتزحف عليه).
@@ -2632,7 +2632,7 @@ function openOrderSheet(preset) {
   sheet.querySelector('#ordClose').onclick = close
   const msg = () => `طلب خدمة من شغلانة\nالخدمة: ${sheet.querySelector('#ordService').value}\nالاسم: \nالموبايل: \nالتفاصيل: `
   const wa = () => `https://t.me/${(orderConfig().telegram || 'HakayatKokiOrdersBot')}?text=${encodeURIComponent(msg())}`
-  const ml = () => `mailto:${ownerEmail()}?subject=${encodeURIComponent('طلب خدمة — شغلانة')}&body=${encodeURIComponent(msg())}`
+  const ml = () => contactTg(msg())
   const sync = () => {
     sheet.querySelector('#ordWa').href = wa()
     sheet.querySelector('#ordMail2').href = ml()
@@ -2870,7 +2870,7 @@ function renderPostJob() {
     'طريقة التقديم: ',
   ].join('\n')
   const waHref = () => `https://t.me/${(orderConfig().telegram || 'HakayatKokiOrdersBot')}?text=${encodeURIComponent(msg())}`
-  const mailHref = () => `mailto:${ownerEmail()}?subject=${encodeURIComponent('نشر وظيفة على شغلانة')}&body=${encodeURIComponent(msg())}`
+  const mailHref = () => contactTg(msg())
   app.innerHTML = `
     <div class="pagehead"><h1>${T('انشر وظيفة', 'Post a job')}</h1><p>${T('اختار الباقة، وبعدها كلّمنا على تليجرام — بنرد وننزّل الإعلان بعد تأكيد الدفع.', 'Pick a package, then message us on Telegram — we reply and publish once the payment is confirmed.')}</p></div>
     <section class="card">
@@ -3153,7 +3153,7 @@ function renderPro() {
       <div class="lock-price">${T('٢٩٩ ج.م', '299 EGP')} <span>/ ${T('سنة', 'year')}</span></div>
       <a class="btn block" href="https://t.me/${BUY.telegram}?text=${buyText}" target="_blank" rel="noopener">${T('اشتري بفودافون كاش', 'Buy with Vodafone Cash')}</a>
       <div class="lock-alt">
-        <a href="mailto:${ownerEmail()}?subject=${encodeURIComponent('تفعيل شغلانة')}">${T('إيميل', 'Email')}</a>
+        <a href="${contactTg('تفعيل شغلانة')}" target="_blank" rel="noopener">${T('تليجرام', 'Telegram')}</a>
       </div>
       <p class="tiny muted">${T('الدفع فودافون كاش على', 'Payment by Vodafone Cash to')} <b dir="ltr">${esc(walletNo())}</b> — ${T('وبعدها بيوصلك كود التفعيل.', 'you get the activation code right after.')}</p>
       <div class="lock-code">
